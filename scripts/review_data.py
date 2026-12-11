@@ -21,6 +21,17 @@ def check_review(split):
         if r.get("approved")!="yes" or not r.get("reviewer", "").strip() or r.get("sha256")!=digest(row): pending.append(row["id"])
     if pending: raise ValueError(f"{split}: {len(pending)} unreviewed or changed records; first: {pending[:3]}")
 
+def review_status():
+    path=DATA/"reviews.csv"
+    with path.open(encoding="utf-8-sig",newline="") as f: ledger={r["id"]:r for r in csv.DictReader(f)}
+    result={}
+    for split in ("train","validation","golden"):
+        records=rows(split)
+        approved=sum(ledger.get(row["id"],{}).get("approved")=="yes" and bool(ledger[row["id"]].get("reviewer","").strip()) and ledger[row["id"]].get("sha256")==digest(row) for row in records)
+        result[split]={"total":len(records),"approved":approved,"pending":len(records)-approved}
+    result["golden_frozen"]=(DATA/"golden.freeze.json").exists()
+    return result
+
 def check_frozen():
     path=DATA/"golden.freeze.json"
     if not path.exists(): raise ValueError("Freeze the human-reviewed golden set before full training.")
@@ -38,6 +49,9 @@ def audit():
     # Booking preambles can repeat legitimately; compare the target request before assistant output.
     requests=lambda rs:{next(m["content"] for m in reversed(r["messages"]) if m["role"]=="user" and not m["content"].startswith(("نتيجة أداة", "تم تأكيد"))) for r in rs if not r["category"].startswith("missing")}
     if requests(train)&requests(val): raise ValueError("Exact train/validation request overlap")
+    def contexts(records):
+        return {json.dumps(row["messages"][:i],ensure_ascii=False,sort_keys=True) for row in records for i,m in enumerate(row["messages"]) if m["role"]=="assistant"}
+    if contexts(train)&contexts(val):raise ValueError("Exact assistant-input context overlap across train/validation")
     all_train={m["content"] for r in train+val for m in r["messages"] if m["role"]=="user"}
     gold={s["user"] for r in rows("golden") for s in r["steps"] if "user" in s}
     if all_train&gold: raise ValueError("Exact golden overlap")
@@ -45,7 +59,14 @@ def audit():
       "warning":"Template-generated drafts share semantic patterns. Independent human rewriting and near-duplicate review are required."}
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument("command",choices=["export","refresh","check","freeze"]); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument("command",choices=["export","refresh","check","status","ready","freeze"]); args=parser.parse_args()
+    if args.command=="status":
+        print(json.dumps(review_status(),indent=2));return
+    if args.command=="ready":
+        audit()
+        for split in ("train","validation","golden"):check_review(split)
+        check_frozen()
+        print("Human reviews and golden freeze verified. Ready for full training.");return
     if args.command=="refresh":
         path=DATA/"reviews.csv"
         with path.open(encoding="utf-8-sig",newline="") as f: ledger={r["id"]:r for r in csv.DictReader(f)}

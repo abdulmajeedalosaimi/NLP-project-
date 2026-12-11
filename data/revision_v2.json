@@ -1,0 +1,1054 @@
+{
+  "revision": "v2",
+  "date": "2026-12-12",
+  "author": "AI-assisted revision by Codex",
+  "human_approval": false,
+  "prior_version_commit": "ec54d792fc48cbe57e888887a5587f03bf28dcfd",
+  "changes": [
+    {
+      "id": "list-msa-0-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-0-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-1-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-1-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-2-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-2-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-3-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-3-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-4-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-4-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-5-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-5-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-6-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-6-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-7-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-7-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-8-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-8-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-0-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-0-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-1-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-1-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-2-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-2-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-3-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-3-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-4-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-4-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-5-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-5-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-6-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-6-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-7-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-7-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-8-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-8-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "ambiguous-msa-0-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-0-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-0-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-0-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-1-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-1-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-1-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-1-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-2-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-2-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-2-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-2-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-3-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-3-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-3-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-3-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-4-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-4-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-4-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-4-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-5-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-5-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-5-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-5-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-6-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-6-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-6-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-6-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-7-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-7-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-7-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-7-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-8-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-8-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-8-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-8-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-0-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-0-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-0-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-0-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-1-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-1-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-1-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-1-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-2-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-2-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-2-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-2-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-3-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-3-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-3-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-3-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-4-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-4-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-4-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-4-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-5-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-5-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-5-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-5-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-6-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-6-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-6-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-6-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-7-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-7-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-7-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-7-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-8-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-8-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-8-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-8-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "requirements-msa-9-0",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-msa-9-1",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-msa-9-2",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-msa-9-3",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-msa-9-4",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-msa-9-5",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-msa-9-6",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-msa-9-7",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-msa-9-8",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-msa-9-9",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-0",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-1",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-2",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-3",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-4",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-5",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-6",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-7",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-8",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "requirements-saudi-9-9",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-0",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-1",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-2",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-3",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-4",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-5",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-6",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-7",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-8",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-msa-9-9",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-0",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-1",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-2",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-3",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-4",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-5",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-6",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-7",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-8",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "steps-saudi-9-9",
+      "reason": "Distinct held-out information request wording"
+    },
+    {
+      "id": "list-msa-9-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-msa-9-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-9-7",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "list-saudi-9-9",
+      "reason": "Arabic-digit date input with normalized tool arguments"
+    },
+    {
+      "id": "ambiguous-msa-9-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-9-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-9-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-msa-9-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-9-0",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-9-1",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-9-2",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "ambiguous-saudi-9-3",
+      "reason": "Teach missing-reference clarification and follow-up call"
+    },
+    {
+      "id": "gold-info-00",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-01",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-02",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-03",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-04",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-05",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-06",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-07",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-08",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-09",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-10",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-11",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-12",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-13",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-14",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-info-15",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-00",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-01",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-02",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-03",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-04",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-05",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-06",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-07",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-08",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-09",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-10",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-11",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-12",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-13",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-14",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-list-15",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-00",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-01",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-02",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-03",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-04",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-05",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-06",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-07",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-08",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-09",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-10",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-11",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-12",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-13",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-14",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-book-15",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-00",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-01",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-02",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-03",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-04",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-05",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-06",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-07",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-08",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-09",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-10",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-11",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-12",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-13",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-14",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-get-15",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-00",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-01",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-02",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-03",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-04",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-05",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-06",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-07",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-08",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-09",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-10",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-11",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-12",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-13",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-14",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-cancel-15",
+      "reason": "Replace repeated golden request with distinct AI-authored phrasing"
+    },
+    {
+      "id": "gold-edge-00",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-01",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-02",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-03",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-04",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-05",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-06",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-07",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-08",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-09",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-10",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-11",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-12",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-13",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-14",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-15",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-16",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-17",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-18",
+      "reason": "Broaden clarification coverage before human golden review"
+    },
+    {
+      "id": "gold-edge-19",
+      "reason": "Broaden clarification coverage before human golden review"
+    }
+  ],
+  "hashes": {
+    "train.jsonl": "b2d7c74781632591de105763af8729377b4a3d343d49c826d988ba1af8aca3fe",
+    "validation.jsonl": "20c8570ac0d7ab27da5026110e394d69a583bd722ba5270d459e5415b5360541",
+    "golden.jsonl": "f870cf2845460210d6769b3ca2baf8f3eb136ed28e54c0d6d309214d7eeb6440"
+  }
+}

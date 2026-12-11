@@ -3,9 +3,9 @@
 ## Composition and provenance
 
 2,000 original AI-authored template-based conversations: 1,800 train, 200 validation.
-Each split contains 50% MSA and 50% Saudi-phrased input. Ten categories cover
+Each split contains 50% MSA and 50% Saudi-phrased input. Eleven categories cover
 requirements, steps, listing, booking, querying, cancellation, missing city, missing
-date, ambiguity and unsupported requests. Dialogue content, tool calls, tool results
+date, missing references, ambiguity and unsupported requests. Dialogue content, tool calls, tool results
 and Arabic responses are included. IDs, dates and all appointment records are synthetic.
 
 The separate test file has 120 **draft** conversations: 80 supported workflows,
@@ -18,6 +18,12 @@ The English Bitext dataset proposed originally is not used or translated. There 
 no claim that Arabic outputs are translations of licensed Bitext examples.
 
 ## Sources and licensing
+
+Revision 2 is documented in `data/revision_v2.json` and
+`docs/PRETRAINING_REVIEW.md`. `data/draft_manifest.json` preserves the original
+generator manifest; its hashes describe revision 1, not the current files.
+`data/pretraining_audit.json` records current hashes and automated checks, not
+human approval. Consult `python -m scripts.review_data status` for live coverage.
 
 Official Absher service descriptions inform the three short Arabic service cards:
 https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/

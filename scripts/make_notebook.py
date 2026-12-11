@@ -7,39 +7,59 @@ def main():
     def markdown(s): cells.append({"cell_type":"markdown","metadata":{},"source":s.splitlines(keepends=True)})
     def code(s): cells.append({"cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":s.splitlines(keepends=True)})
     markdown("# Arabic function-calling assistant: QLoRA on Colab\nSelect **Runtime → Change runtime type → T4 GPU**. This notebook is unexecuted. The pilot checks infrastructure only; full training requires human approvals and a frozen golden set. Download outputs before ending the runtime.")
-    markdown("## 1. Upload the project ZIP\nRun `python -m scripts.package_project` locally, then upload `outputs/arabic-service-assistant.zip`. Upload your reviewed version for full training.")
+    markdown("## 1. Load the project directly from GitHub\nThis clones the public repository and records the exact commit. Human review and the golden freeze must already be committed and pushed. No ZIP upload or GitHub token is needed. Select a T4 GPU runtime; no paid plan is required, but GPU availability is not guaranteed.")
     code('''from google.colab import files
 from pathlib import Path
-from zipfile import ZipFile
 import os, sys, subprocess, json
-uploaded = files.upload()
-archive = next(name for name in uploaded if name.endswith('.zip'))
-project = Path('/content/arabic-service-assistant')
-project.mkdir(exist_ok=True)
-with ZipFile(archive) as z:
-    for member in z.infolist():
-        destination = (project / member.filename).resolve()
-        if not destination.is_relative_to(project.resolve()):
-            raise ValueError('Unsafe archive path')
-    z.extractall(project)
+REPO = 'https://github.com/abdulmajeedalosaimi/NLP-project-.git'
+REVISION = 'main'  # Set a full commit SHA here to reproduce an earlier reviewed run.
+project = Path('/content/NLP-project')
+if not project.exists():
+    subprocess.run(['git','clone',REPO,str(project)],check=True)
+else:
+    actual = subprocess.check_output(['git','-C',str(project),'remote','get-url','origin'],text=True).strip()
+    assert actual == REPO, 'Existing directory belongs to a different repository'
+    dirty = subprocess.check_output(['git','-C',str(project),'status','--porcelain'],text=True).strip()
+    assert not dirty, 'Preserve local changes before loading a different revision'
+subprocess.run(['git','-C',str(project),'fetch','origin',REVISION],check=True)
+subprocess.run(['git','-C',str(project),'checkout','--detach','FETCH_HEAD'],check=True)
 os.chdir(project)
-print(project)
+GIT_COMMIT = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+print('Source commit:',GIT_COMMIT)
+subprocess.run([sys.executable,'-m','scripts.review_data','status'],check=True)
+subprocess.run([sys.executable,'-m','scripts.review_data','ready'],check=True)
 ''')
-    markdown("## 2. Install the pinned training dependencies\nIf Colab requests a runtime restart, restart it, then rerun the imports and change-directory cell without re-uploading. GPU packages are deliberately separate from local UI requirements.")
+    markdown("## 2. Install the pinned training dependencies\nIf Colab requests a runtime restart, restart it, then rerun the imports/change-directory and output-location cells. GPU packages are deliberately separate from local UI requirements.")
     code('''# Text-only model: remove Colab's optional audio/vision packages to avoid mismatched Torch extensions.
 subprocess.run([sys.executable, '-m', 'pip', 'uninstall', '-y', 'torchvision', 'torchaudio'], check=True)
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-r', 'requirements-train.txt'], check=True)
 ''')
     code('''from pathlib import Path
+from google.colab import files
 import os, sys, subprocess, json
-os.chdir('/content/arabic-service-assistant')
+os.chdir('/content/NLP-project')
 import torch
 assert torch.cuda.is_available(), 'Choose a GPU runtime'
 print(torch.cuda.get_device_name())
-subprocess.run([sys.executable, '-m', 'scripts.review_data', 'check'], check=True)
+subprocess.run([sys.executable, '-m', 'scripts.review_data', 'ready'], check=True)
+''')
+    markdown("## Save checkpoints outside the temporary runtime\nRecommended: save to your Google Drive. Colab will ask you to authorize the mount; complete that yourself. This notebook writes only a new run folder under `MyDrive/NLP-project-runs`. Set `SAVE_TO_DRIVE=False` only if you will download artifacts before the runtime ends. Reuse a previous RUN_DIR only when resuming its matching checkpoint.")
+    code('''from datetime import datetime, timezone
+SAVE_TO_DRIVE = True
+if SAVE_TO_DRIVE:
+    from google.colab import drive
+    drive.mount('/content/drive')
+    run_root = Path('/content/drive/MyDrive/NLP-project-runs')
+else:
+    run_root = Path('/content/NLP-project/outputs/colab-runs')
+RUN_DIR = run_root / datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')
+RUN_DIR.mkdir(parents=True,exist_ok=False)
+PILOT = RUN_DIR / 'pilot-adapter'
+ADAPTER = RUN_DIR / 'adapter'
+print('Save this path to resume later:', RUN_DIR)
 ''')
     markdown("## 3. Ten-step pilot\nPermits draft data only for a smoke test. These outputs cannot be reported as final trained results. Running this cell again needs a new output path.")
-    code("subprocess.run([sys.executable, '-m', 'scripts.train', '--pilot', '--output', 'outputs/pilot-adapter'], check=True)\n")
+    code("subprocess.run([sys.executable, '-m', 'scripts.train', '--pilot', '--output', str(PILOT)], check=True)\n")
     markdown("## 4. Build the pinned converter and quantizer\nPin llama.cpp to release **b7180**, and record the resolved commit. Use matching Windows release binaries for local inference. This downloads and builds open-source tools in the Colab runtime.")
     code('''llama = Path('/content/llama.cpp')
 if not llama.exists():
@@ -50,23 +70,30 @@ subprocess.run([sys.executable,'-m','pip','install','-c','requirements-train.txt
 subprocess.run(['cmake','-S',str(llama),'-B',str(llama/'build'),'-DGGML_CUDA=OFF','-DLLAMA_CURL=OFF'],check=True)
 subprocess.run(['cmake','--build',str(llama/'build'),'--config','Release','-j','2','--target','llama-quantize'],check=True)
 ''')
-    code('''subprocess.run([sys.executable,'-m','scripts.export_model','--adapter','outputs/pilot-adapter','--output','models/pilot',
+    code('''subprocess.run([sys.executable,'-m','scripts.export_model','--adapter',str(PILOT),'--output','models/pilot',
                 '--llama-cpp',str(llama),'--quantize-binary',str(llama/'build/bin/llama-quantize')],check=True)
 files.download('models/pilot/model-Q4_K_M.gguf')
 ''')
     markdown("## 5. Local pilot check before full training\nOn Windows, run `llama-server -m <downloaded pilot GGUF> --host 127.0.0.1 --port 8080 -c 8192 --jinja`, then `python -m scripts.smoke_model`. The pilot may fail semantic routing; record whether the server loads and returns valid output. Do not claim a semantic pass if it fails. Full training begins only after local export/load feasibility is established.")
-    markdown("## 6. Full reviewed-data training\nComplete actual team review, refresh edited hashes, and freeze/commit the golden set locally before uploading the reviewed project. This cell fails on unreviewed data. Do not change review approvals to bypass the gate.")
-    code("subprocess.run([sys.executable,'-m','scripts.train','--output','outputs/adapter'],check=True)\n")
+    markdown("## 6. Full reviewed-data training\nHuman approvals and the frozen test are checked again. The run evaluates and saves every 50 optimizer steps, keeping the best validation-loss checkpoint and recent recovery checkpoints. Do not change approvals to bypass the gate. For recovery, restore RUN_DIR/ADAPTER to the old run and set RESUME_CHECKPOINT to its `checkpoint-N` folder; code/data hashes must match.")
+    code('''RESUME_CHECKPOINT = None
+command = [sys.executable,'-m','scripts.train','--output',str(ADAPTER)]
+if RESUME_CHECKPOINT:
+    command += ['--resume-from',str(RESUME_CHECKPOINT)]
+subprocess.run(command,check=True)
+print(json.loads((ADAPTER/'run.json').read_text()))
+''')
     markdown("## 7. Final adapter export and baseline export\nExport both with the same pinned converter and Q4_K_M quantization. This may require several GB of disk/RAM. Training is a subprocess, so its GPU memory is released before CPU merge.")
-    code('''subprocess.run([sys.executable,'-m','scripts.export_model','--adapter','outputs/adapter','--output','models/merged',
+    code('''subprocess.run([sys.executable,'-m','scripts.export_model','--adapter',str(ADAPTER),'--output','models/merged',
                 '--llama-cpp',str(llama),'--quantize-binary',str(llama/'build/bin/llama-quantize')],check=True)
-subprocess.run([sys.executable,'-m','scripts.export_baseline','--run','outputs/adapter/run.json','--output','models/base',
+subprocess.run([sys.executable,'-m','scripts.export_baseline','--run',str(ADAPTER/'run.json'),'--output','models/base',
                 '--llama-cpp',str(llama),'--quantize-binary',str(llama/'build/bin/llama-quantize')],check=True)
 ''')
     markdown("## 8. Save artifacts\nThe downloaded ZIP contains the actual adapter and training metadata. Download both GGUF files separately. No Hub upload happens automatically.")
     code('''import shutil
-subprocess.run([sys.executable,'-m','pip','freeze'],stdout=open('outputs/adapter/environment.txt','w'),check=True)
-shutil.make_archive('/content/trained-adapter','zip','outputs/adapter')
+with (ADAPTER/'environment.txt').open('w') as environment:
+    subprocess.run([sys.executable,'-m','pip','freeze'],stdout=environment,check=True)
+shutil.make_archive('/content/trained-adapter','zip',ADAPTER)
 files.download('/content/trained-adapter.zip')
 files.download('models/merged/model-Q4_K_M.gguf')
 files.download('models/base/model-Q4_K_M.gguf')

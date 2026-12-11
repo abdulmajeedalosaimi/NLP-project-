@@ -99,10 +99,18 @@ author training examples. Do not tune on golden results.
 Commit the reviewed data, review ledger and freeze manifest before full training.
 Detailed source descriptions and limitations are in `docs/DATASET_CARD.md`.
 
-Use `notebooks/train_colab.ipynb` with a CUDA runtime. Package this project using
-`python -m scripts.package_project`, then upload the generated ZIP in the notebook.
-The pilot deliberately permits unreviewed data, runs only 10 steps, and is labeled
-**pilot_not_final**. It verifies infrastructure; it is not final evidence.
+Open [the training notebook in Colab](https://colab.research.google.com/github/abdulmajeedalosaimi/NLP-project-/blob/main/notebooks/train_colab.ipynb)
+and select a CUDA GPU runtime. It clones this GitHub repository and records the
+checked-out commit. Its readiness gate requires saved human reviews and a frozen
+golden test before proceeding. See `docs/PRETRAINING_REVIEW.md` for the audit and
+review checklist. Push the completed ledger and freeze manifest before running it.
+
+The 10-step pilot is labeled **pilot_not_final** and checks infrastructure only.
+Verify its GGUF locally before full training. The notebook optionally saves
+checkpoints in your Google Drive (requires your authorization), every 50 optimizer
+steps during full training. Set `RESUME_CHECKPOINT` to an existing checkpoint to
+resume the same run; the script verifies matching provenance. GPU integration
+and export are still untested until this pilot runs.
 
 Training uses Qwen3-1.7B, non-thinking chat formatting, NF4 QLoRA, rank 16, alpha 32,
 dropout 0.05, learning rate 2e-4, three epochs, 2,048-token sequences and effective
