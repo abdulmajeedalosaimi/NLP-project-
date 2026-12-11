@@ -1,0 +1,23 @@
+{
+  "passport_issuance": {
+    "requirements": "خدمة إصدار الجواز السعودي موجهة للمواطنين. هذه بطاقة تعريفية مختصرة وليست قائمة كاملة للشروط؛ راجع المصدر الرسمي للاشتراطات الحالية بحسب حالتك. لا يجمع هذا النموذج بيانات الهوية ولا يصدر جوازات.",
+    "steps": "تتيح أبشر تقديم طلب إصدار الجواز السعودي إلكترونيا. افتح المصدر الرسمي وتابع إرشادات خدمة إصدار الجواز. لا ينفذ هذا النموذج طلب إصدار، وحجز الموعد التجريبي هنا ليس شرطا مقررا لإصدار الجواز.",
+    "source": "https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/",
+    "accessed": "2026-12-08",
+    "review_status": "AI source-checked summary; pending team review; detailed requirements not verified"
+  },
+  "passport_renewal": {
+    "requirements": "خدمة تجديد الجواز السعودي موجهة للمواطنين السعوديين. تختلف التفاصيل بحسب الحالة؛ راجع بطاقة الخدمة الرسمية للشروط والرسوم الحالية. لا يقدم هذا النموذج قائمة شاملة للشروط ولا يتحقق من الأهلية.",
+    "steps": "تتيح أبشر تقديم طلب تجديد الجواز السعودي إلكترونيا دون زيارة مكاتب الجوازات وفق وصف الخدمة الرسمي. تابع تعليمات خدمة التجديد في المصدر الرسمي. لا ينفذ هذا النموذج التجديد ولا يشترط حجز موعد تجريبي له.",
+    "source": "https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/",
+    "accessed": "2026-12-08",
+    "review_status": "AI source-checked summary; pending team review; detailed requirements not verified"
+  },
+  "passport_appointments": {
+    "requirements": "تتيح خدمة مواعيد الجوازات حجز موعد لدى المديرية العامة للجوازات. راجع الدليل الرسمي لشروط الخدمة الفعلية. للتجربة هنا اختر الرياض أو جدة أو الدمام وتاريخا ضمن الأيام الأربعة عشر القادمة؛ هذه قيود للمحاكاة فقط.",
+    "steps": "في المحاكاة: حدد المدينة والتاريخ، ثم اختر معرف موعد من القائمة وأكد الحجز. ستحصل على مرجع وهمي يمكن الاستعلام عنه وإلغاؤه في الجلسة نفسها. هذه الخطوات تصف المشروع التعليمي ولا تمثل إجراء رسميا في أبشر.",
+    "source": "https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/",
+    "accessed": "2026-12-08",
+    "review_status": "AI source-checked service description; simulation steps are project-authored; pending team review"
+  }
+}

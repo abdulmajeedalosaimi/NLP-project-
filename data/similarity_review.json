@@ -1,0 +1,206 @@
+{
+  "method": "character SequenceMatcher after identifier/date normalization; threshold 0.8",
+  "status": "human review required",
+  "candidates": [
+    {
+      "split": "validation",
+      "id": "requirements-msa-9-5",
+      "candidate_train_id": "requirements-saudi-2-5",
+      "similarity": 0.803,
+      "request": "دلني على متطلبات مواعيد الجوازات من دليل الخدمات. أريد معلومات عامة.",
+      "candidate": "علمني متطلبات مواعيد الجوازات. أريد معلومات عامة."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-msa-9-9",
+      "candidate_train_id": "requirements-saudi-2-9",
+      "similarity": 0.813,
+      "request": "دلني على متطلبات إصدار الجواز من دليل الخدمات. في هذا النموذج التجريبي.",
+      "candidate": "علمني متطلبات إصدار الجواز. في هذا النموذج التجريبي."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-saudi-9-1",
+      "candidate_train_id": "requirements-msa-2-1",
+      "similarity": 0.824,
+      "request": "يا ليت تدلني على متطلبات تجديد الجواز. من فضلك.",
+      "candidate": "اشرح لي متطلبات تجديد الجواز. من فضلك."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-saudi-9-2",
+      "candidate_train_id": "requirements-msa-2-2",
+      "similarity": 0.831,
+      "request": "يا ليت تدلني على متطلبات مواعيد الجوازات. بإيجاز.",
+      "candidate": "اشرح لي متطلبات مواعيد الجوازات. بإيجاز."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-saudi-9-3",
+      "candidate_train_id": "requirements-msa-2-3",
+      "similarity": 0.854,
+      "request": "يا ليت تدلني على متطلبات إصدار الجواز. أحتاج شرحا واضحا.",
+      "candidate": "اشرح لي متطلبات إصدار الجواز. أحتاج شرحا واضحا."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-saudi-9-4",
+      "candidate_train_id": "requirements-msa-2-4",
+      "similarity": 0.854,
+      "request": "يا ليت تدلني على متطلبات تجديد الجواز. هذه أول مرة أسأل.",
+      "candidate": "اشرح لي متطلبات تجديد الجواز. هذه أول مرة أسأل."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-saudi-9-5",
+      "candidate_train_id": "requirements-msa-2-5",
+      "similarity": 0.865,
+      "request": "يا ليت تدلني على متطلبات مواعيد الجوازات. أريد معلومات عامة.",
+      "candidate": "اشرح لي متطلبات مواعيد الجوازات. أريد معلومات عامة."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-saudi-9-6",
+      "candidate_train_id": "requirements-msa-2-6",
+      "similarity": 0.824,
+      "request": "يا ليت تدلني على متطلبات إصدار الجواز. لو سمحت.",
+      "candidate": "اشرح لي متطلبات إصدار الجواز. لو سمحت."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-saudi-9-7",
+      "candidate_train_id": "requirements-msa-2-7",
+      "similarity": 0.857,
+      "request": "يا ليت تدلني على متطلبات تجديد الجواز. بدون بيانات شخصية.",
+      "candidate": "اشرح لي متطلبات تجديد الجواز. بدون بيانات شخصية."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-saudi-9-8",
+      "candidate_train_id": "requirements-msa-2-8",
+      "similarity": 0.851,
+      "request": "يا ليت تدلني على متطلبات مواعيد الجوازات. لأفهم الخدمة.",
+      "candidate": "اشرح لي متطلبات مواعيد الجوازات. لأفهم الخدمة."
+    },
+    {
+      "split": "validation",
+      "id": "requirements-saudi-9-9",
+      "candidate_train_id": "requirements-msa-2-9",
+      "similarity": 0.872,
+      "request": "يا ليت تدلني على متطلبات إصدار الجواز. في هذا النموذج التجريبي.",
+      "candidate": "اشرح لي متطلبات إصدار الجواز. في هذا النموذج التجريبي."
+    },
+    {
+      "split": "validation",
+      "id": "steps-msa-9-9",
+      "candidate_train_id": "steps-saudi-2-9",
+      "similarity": 0.807,
+      "request": "دلني على خطوات إصدار الجواز من دليل الخدمات. في هذا النموذج التجريبي.",
+      "candidate": "علمني خطوات إصدار الجواز. في هذا النموذج التجريبي."
+    },
+    {
+      "split": "validation",
+      "id": "steps-saudi-9-1",
+      "candidate_train_id": "steps-msa-2-1",
+      "similarity": 0.815,
+      "request": "يا ليت تدلني على خطوات تجديد الجواز. من فضلك.",
+      "candidate": "اشرح لي خطوات تجديد الجواز. من فضلك."
+    },
+    {
+      "split": "validation",
+      "id": "steps-saudi-9-2",
+      "candidate_train_id": "steps-msa-2-2",
+      "similarity": 0.824,
+      "request": "يا ليت تدلني على خطوات مواعيد الجوازات. بإيجاز.",
+      "candidate": "اشرح لي خطوات مواعيد الجوازات. بإيجاز."
+    },
+    {
+      "split": "validation",
+      "id": "steps-saudi-9-3",
+      "candidate_train_id": "steps-msa-2-3",
+      "similarity": 0.848,
+      "request": "يا ليت تدلني على خطوات إصدار الجواز. أحتاج شرحا واضحا.",
+      "candidate": "اشرح لي خطوات إصدار الجواز. أحتاج شرحا واضحا."
+    },
+    {
+      "split": "validation",
+      "id": "steps-saudi-9-4",
+      "candidate_train_id": "steps-msa-2-4",
+      "similarity": 0.848,
+      "request": "يا ليت تدلني على خطوات تجديد الجواز. هذه أول مرة أسأل.",
+      "candidate": "اشرح لي خطوات تجديد الجواز. هذه أول مرة أسأل."
+    },
+    {
+      "split": "validation",
+      "id": "steps-saudi-9-5",
+      "candidate_train_id": "steps-msa-2-5",
+      "similarity": 0.86,
+      "request": "يا ليت تدلني على خطوات مواعيد الجوازات. أريد معلومات عامة.",
+      "candidate": "اشرح لي خطوات مواعيد الجوازات. أريد معلومات عامة."
+    },
+    {
+      "split": "validation",
+      "id": "steps-saudi-9-6",
+      "candidate_train_id": "steps-msa-2-6",
+      "similarity": 0.815,
+      "request": "يا ليت تدلني على خطوات إصدار الجواز. لو سمحت.",
+      "candidate": "اشرح لي خطوات إصدار الجواز. لو سمحت."
+    },
+    {
+      "split": "validation",
+      "id": "steps-saudi-9-7",
+      "candidate_train_id": "steps-msa-2-7",
+      "similarity": 0.851,
+      "request": "يا ليت تدلني على خطوات تجديد الجواز. بدون بيانات شخصية.",
+      "candidate": "اشرح لي خطوات تجديد الجواز. بدون بيانات شخصية."
+    },
+    {
+      "split": "validation",
+      "id": "steps-saudi-9-8",
+      "candidate_train_id": "steps-msa-2-8",
+      "similarity": 0.845,
+      "request": "يا ليت تدلني على خطوات مواعيد الجوازات. لأفهم الخدمة.",
+      "candidate": "اشرح لي خطوات مواعيد الجوازات. لأفهم الخدمة."
+    },
+    {
+      "split": "validation",
+      "id": "steps-saudi-9-9",
+      "candidate_train_id": "steps-msa-2-9",
+      "similarity": 0.867,
+      "request": "يا ليت تدلني على خطوات إصدار الجواز. في هذا النموذج التجريبي.",
+      "candidate": "اشرح لي خطوات إصدار الجواز. في هذا النموذج التجريبي."
+    },
+    {
+      "split": "validation",
+      "id": "missing_city-msa-9-0",
+      "candidate_train_id": "missing_city-msa-0-0",
+      "similarity": 1.0,
+      "request": "الرياض",
+      "candidate": "الرياض"
+    },
+    {
+      "split": "validation",
+      "id": "missing_city-msa-9-1",
+      "candidate_train_id": "missing_city-msa-0-1",
+      "similarity": 1.0,
+      "request": "جدة",
+      "candidate": "جدة"
+    },
+    {
+      "split": "validation",
+      "id": "missing_city-msa-9-2",
+      "candidate_train_id": "missing_city-msa-0-2",
+      "similarity": 1.0,
+      "request": "الدمام",
+      "candidate": "الدمام"
+    },
+    {
+      "split": "validation",
+      "id": "missing_date-msa-9-0",
+      "candidate_train_id": "missing_date-msa-0-0",
+      "similarity": 1.0,
+      "request": "<VALUE>",
+      "candidate": "<VALUE>"
+    }
+  ]
+}

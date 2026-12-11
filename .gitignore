@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+runtime/
+models/
+outputs/
+*.zip
+.env
+.env.*
+!.env.example
+# Original course documents are local references, not project source.
+NLP Course Project Final Submission Guidelines.docx
+NLP_Customer_Support_Ticket_Router_Proposal (2).pdf

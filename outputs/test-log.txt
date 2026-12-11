@@ -1,0 +1,29 @@
+test_all_targets_validate (test_data.DataTests.test_all_targets_validate) ... ok
+test_balanced_language (test_data.DataTests.test_balanced_language) ... ok
+test_golden_categories (test_data.DataTests.test_golden_categories) ... ok
+test_golden_supported_fixtures_execute (test_data.DataTests.test_golden_supported_fixtures_execute) ... ok
+test_macro_f1_penalizes_invalid (test_data.DataTests.test_macro_f1_penalizes_invalid) ... ok
+test_split_counts_and_overlap (test_data.DataTests.test_split_counts_and_overlap) ... ok
+test_unreviewed_data_not_approved (test_data.DataTests.test_unreviewed_data_not_approved) ... ok
+test_notebook_cells_are_syntax_valid (test_training.TrainingTests.test_notebook_cells_are_syntax_valid) ... ok
+test_only_assistant_targets_have_loss (test_training.TrainingTests.test_only_assistant_targets_have_loss) ... ok
+test_chat_booking_confirm_cancel_reset (test_ui.UITests.test_chat_booking_confirm_cancel_reset) ... ok
+test_review_page_does_not_auto_approve (test_ui.UITests.test_review_page_does_not_auto_approve) ... ok
+test_arabic_digits (test_workflow.WorkflowTests.test_arabic_digits) ... ok
+test_backend_cannot_bypass_confirmation (test_workflow.WorkflowTests.test_backend_cannot_bypass_confirmation) ... ok
+test_booking_confirmation_and_repeat (test_workflow.WorkflowTests.test_booking_confirmation_and_repeat) ... ok
+test_cancel_and_unknown_and_owner (test_workflow.WorkflowTests.test_cancel_and_unknown_and_owner) ... ok
+test_city_then_date_clarification_chain (test_workflow.WorkflowTests.test_city_then_date_clarification_chain) ... ok
+test_hallucinated_date_and_slot (test_workflow.WorkflowTests.test_hallucinated_date_and_slot) ... ok
+test_invalid_output_no_write (test_workflow.WorkflowTests.test_invalid_output_no_write) ... ok
+test_missing_date_multi_turn (test_workflow.WorkflowTests.test_missing_date_multi_turn) ... ok
+test_rejection_and_new_turn_invalidate (test_workflow.WorkflowTests.test_rejection_and_new_turn_invalidate) ... ok
+test_schema_rejects_extra_and_impossible_date (test_workflow.WorkflowTests.test_schema_rejects_extra_and_impossible_date) ... ok
+test_tool_result_is_not_user_supplied_reference (test_workflow.WorkflowTests.test_tool_result_is_not_user_supplied_reference) ... ok
+test_unavailable_and_reset (test_workflow.WorkflowTests.test_unavailable_and_reset) ... ok
+test_unsupported_and_injection (test_workflow.WorkflowTests.test_unsupported_and_injection) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.963s
+
+OK

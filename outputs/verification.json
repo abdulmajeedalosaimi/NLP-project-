@@ -1,0 +1,19 @@
+{
+  "kind": "software_tests_not_model_evaluation",
+  "timestamp": "2026-12-08T19:07:21.366355+00:00",
+  "tests_run": 24,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "success": true,
+  "data_audit": {
+    "train": 1800,
+    "validation": 200,
+    "golden": 120,
+    "family_overlap": 0,
+    "exact_request_overlap": 0,
+    "warning": "Template-generated drafts share semantic patterns. Independent human rewriting and near-duplicate review are required."
+  },
+  "model_training": "not_executed",
+  "human_review": "pending"
+}

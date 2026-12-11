@@ -1,0 +1,8 @@
+{
+  "status": "AI-authored drafts; NOT human-reviewed or frozen",
+  "hashes": {
+    "golden.jsonl": "d96c240bc0df5ada42607ad2cc8dc4b664edba923cf93075ebbd39e14b8ea003",
+    "train.jsonl": "ccbd17aaa083d2aeebae2daf7e42cbd99bcc19b28d479040748cd3b8e24846a0",
+    "validation.jsonl": "14bf8e46a26f458dd4bb615447267dd1212c57ee2190c6954c0c5f08c657e89c"
+  }
+}
