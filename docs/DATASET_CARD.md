@@ -12,7 +12,9 @@ The separate test file has 120 **draft** conversations: 80 supported workflows,
 30 clarification/unsupported scenarios, and 10 adversarial scenarios. Wording is
 authored separately from training templates, but is not independent human test
 evidence yet. All human approval fields start empty. Review coverage is currently
-**0 human approvals**, not 100%. See `data/reviews.csv` for record-level provenance.
+**19 golden approvals at the 2026-12-12 AI-review checkpoint**; training and
+validation are still pending human review. See `data/reviews.csv` and
+`python -m scripts.review_data status` for current coverage.
 
 The English Bitext dataset proposed originally is not used or translated. There is
 no claim that Arabic outputs are translations of licensed Bitext examples.
@@ -24,6 +26,11 @@ Revision 2 is documented in `data/revision_v2.json` and
 generator manifest; its hashes describe revision 1, not the current files.
 `data/pretraining_audit.json` records current hashes and automated checks, not
 human approval. Consult `python -m scripts.review_data status` for live coverage.
+
+Revision 3 corrects 643 records after a full AI review. See
+`docs/AI_REVIEW.md`, `data/revision_v3.json` and `data/ai_review.json` for
+method, per-record hashes, corrections, deterministic replay and limitations.
+AI review is recorded separately and does not grant human approval.
 
 Official Absher service descriptions inform the three short Arabic service cards:
 https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/

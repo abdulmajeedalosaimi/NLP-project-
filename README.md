@@ -98,6 +98,9 @@ author training examples. Do not tune on golden results.
 
 Commit the reviewed data, review ledger and freeze manifest before full training.
 Detailed source descriptions and limitations are in `docs/DATASET_CARD.md`.
+The completed AI review and 643 targeted corrections are documented in
+`docs/AI_REVIEW.md`; all 2,120 records have deterministic replay reports.
+The review page shows matching automatic checks separately from human approval.
 
 Open [the training notebook in Colab](https://colab.research.google.com/github/abdulmajeedalosaimi/NLP-project-/blob/main/notebooks/train_colab.ipynb)
 and select a CUDA GPU runtime. It clones this GitHub repository and records the

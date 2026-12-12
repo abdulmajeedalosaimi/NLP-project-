@@ -34,6 +34,15 @@ if not choices:
     st.success("تمت مراجعة هذه المجموعة."); st.stop()
 selected=st.selectbox("المثال",[r["id"] for r in choices])
 row=next(r for r in choices if r["id"]==selected)
+ai_report=DATA/"ai_review.json"
+if ai_report.exists():
+    checks=json.loads(ai_report.read_text(encoding="utf-8"))
+    checked_row=next((r for r in checks.get("records",[]) if r["id"]==selected and r["split"]==split),None)
+    if checked_row and checked_row["sha256"]==digest(row):
+        if checked_row["replay_status"]=="pass":
+            st.info("اجتاز هذا الإصدار فحص سير المحادثة ونتائج الأدوات آليا. هذا الفحص لا يمثل موافقة بشرية ولا نتيجة نموذج مدرب.")
+        else:st.warning("ملاحظات الفحص الآلي: "+"؛ ".join(checked_row["findings"]))
+    else:st.caption("تغير المثال أو لم يفحص آليا بعد؛ يحتاج إعادة الفحص.")
 def show_action(action):
     if action.get("type")=="tool_call":
         st.write("**الوظيفة المتوقعة:** "+action["name"]+" — "+DESCRIPTIONS[action["name"]])

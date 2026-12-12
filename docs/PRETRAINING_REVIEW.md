@@ -1,5 +1,9 @@
 # Pretraining review — 2026-12-12
 
+**Update:** the subsequent full AI review is in `docs/AI_REVIEW.md`. Revision 3
+corrects 643 records; current token lengths are max 1,490 / p95 1,292. The
+revision-2 measurements below are historical. Human approvals remain separate.
+
 Training has not started. All examples remain drafts until a human approves them.
 The review app is available locally at http://127.0.0.1:8501/Dataset_review.
 
