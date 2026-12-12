@@ -1,0 +1,30 @@
+{
+  "review_mode": "ai_reviewed_experimental",
+  "human_review_complete": false,
+  "authorization": "User explicitly authorized AI-reviewed experimental training in this chat on 2026-12-12.",
+  "frozen_at": "2026-12-12T19:04:46.737098+00:00",
+  "file_hashes": {
+    "train": "c0f8cc699c2960dbfef9ed0b943406856a328f79aa079058532d175da802a874",
+    "validation": "c23e1e0833bf6a6932c539bf7a6b32a1dd5d66253a052ad93b6f594bab8e1ef1",
+    "golden": "bf88c14520c39a981c8fa4cb4f74795230ca05fc8ab0c354547ec7d6819e2d25"
+  },
+  "human_review_snapshot": {
+    "train": {
+      "total": 1800,
+      "approved": 0,
+      "pending": 1800
+    },
+    "validation": {
+      "total": 200,
+      "approved": 0,
+      "pending": 200
+    },
+    "golden": {
+      "total": 120,
+      "approved": 19,
+      "pending": 101
+    },
+    "golden_frozen": false
+  },
+  "limitation": "AI-authored and AI-reviewed data; partial human review. Not an independently human-validated benchmark."
+}

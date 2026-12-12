@@ -1,5 +1,10 @@
 # Arabic service function-call dataset — DRAFT
 
+**2026-12-12 workflow update:** the user authorized an AI-reviewed experimental
+run with partial human review. `data/experimental.freeze.json` locks this version;
+see `docs/EXPERIMENTAL_TRAINING.md`. The human-review requirements below still
+define the separate human-reviewed path, not the authorized experiment.
+
 ## Composition and provenance
 
 2,000 original AI-authored template-based conversations: 1,800 train, 200 validation.

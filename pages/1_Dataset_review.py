@@ -7,6 +7,8 @@ import json
 
 st.set_page_config(page_title="مراجعة البيانات",layout="wide")
 st.title("مراجعة بيانات التدريب والاختبار")
+if (DATA/"experimental.freeze.json").exists():
+    st.info("تم اختيار مسار تدريب تجريبي ببيانات مراجعة آليا. الموافقات البشرية أدناه محفوظة بشكل مستقل؛ لا يعني ذلك اكتمال المراجعة البشرية. نسخة البيانات التجريبية مجمدة.")
 st.info("هذه أمثلة مولدة آليا. الموافقة تعني أنك قرأت المثال وتحققت من العربية والوظيفة والمعاملات. لا توافق على أمثلة لم تراجعها.")
 status=review_status()
 for column,group in zip(st.columns(3),("golden","validation","train")):

@@ -27,9 +27,13 @@ def tokenize_records(records, tokenizer):
 def main():
     p=argparse.ArgumentParser(); p.add_argument("--pilot",action="store_true"); p.add_argument("--output",default="outputs/adapter")
     p.add_argument("--resume-from",help="Existing checkpoint within the same output directory")
+    p.add_argument("--experimental-ai-reviewed",action="store_true",help="Explicit AI-reviewed experimental run, not human-reviewed evidence")
     args=p.parse_args()
     audit()
-    if not args.pilot:
+    if args.experimental_ai_reviewed:
+        from scripts.experimental_review import check_experimental
+        check_experimental()
+    elif not args.pilot:
         check_frozen(); check_review("train"); check_review("validation")
     import torch
     from huggingface_hub import model_info
@@ -49,6 +53,7 @@ def main():
     elif output.exists() and any(output.iterdir()): raise SystemExit("Choose an empty output folder to preserve earlier runs, or pass --resume-from.")
     output.mkdir(parents=True,exist_ok=True)
     provenance={"base_model":model_id,"base_revision":revision,"pilot":args.pilot,
+      "review_mode":"ai_reviewed_experimental" if args.experimental_ai_reviewed else "draft_pilot" if args.pilot else "human_reviewed",
       "git_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
       "data_hashes":{split:hashlib.sha256(Path(f"data/{split}.jsonl").read_bytes()).hexdigest() for split in ("train","validation","golden")}}
     if args.resume_from:
@@ -79,7 +84,7 @@ def main():
       data_collator=DataCollatorForSeq2Seq(tokenizer,padding=True,label_pad_token_id=-100),processing_class=tokenizer)
     start=time.perf_counter(); result=trainer.train(resume_from_checkpoint=args.resume_from); elapsed=time.perf_counter()-start
     trainer.save_model(str(output)); tokenizer.save_pretrained(output)
-    metrics={"status":"pilot_not_final" if args.pilot else "trained","base_model":model_id,"base_revision":revision,
+    metrics={"status":"pilot_not_final" if args.pilot else "trained_experimental" if args.experimental_ai_reviewed else "trained","base_model":model_id,"base_revision":revision,
       "training_conversations":len(training),"validation_conversations":len(validation),"assistant_targets":len(train_data),
       "elapsed_seconds":elapsed,"gpu":torch.cuda.get_device_name(),"peak_gpu_bytes":torch.cuda.max_memory_allocated(),
       "metrics":result.metrics,"settings":settings.to_dict(),"provenance":provenance,"resumed_from":args.resume_from}

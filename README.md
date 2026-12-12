@@ -7,6 +7,14 @@ separate confirmation event enforced in application code.
 
 ## Current status
 
+**Authorized experimental path (2026-12-12):** the user selected AI-reviewed
+training with partial human review. The Colab notebook now uses
+`scripts.experimental_review check` and `--experimental-ai-reviewed`. The
+separate `data/experimental.freeze.json` locks all dataset hashes. Human
+approvals are preserved, and the original human-reviewed CLI path remains
+available. Outputs are labeled experimental; they are not independently
+human-validated benchmark evidence. See `docs/EXPERIMENTAL_TRAINING.md`.
+
 - Implemented: Arabic Streamlit chat, five tools, mock persistence, confirmation,
   local llama.cpp client, draft datasets, review/freeze gates, QLoRA training,
   adapter merge/export, evaluation and automated tests.
@@ -104,9 +112,9 @@ The review page shows matching automatic checks separately from human approval.
 
 Open [the training notebook in Colab](https://colab.research.google.com/github/abdulmajeedalosaimi/NLP-project-/blob/main/notebooks/train_colab.ipynb)
 and select a CUDA GPU runtime. It clones this GitHub repository and records the
-checked-out commit. Its readiness gate requires saved human reviews and a frozen
-golden test before proceeding. See `docs/PRETRAINING_REVIEW.md` for the audit and
-review checklist. Push the completed ledger and freeze manifest before running it.
+checked-out commit. Its experimental readiness gate checks current AI audit
+results and frozen dataset hashes. The human-review instructions above remain
+the requirements for a separately human-reviewed run.
 
 The 10-step pilot is labeled **pilot_not_final** and checks infrastructure only.
 Verify its GGUF locally before full training. The notebook optionally saves

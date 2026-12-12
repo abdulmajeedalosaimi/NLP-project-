@@ -6,8 +6,8 @@ def main():
     cells=[]
     def markdown(s): cells.append({"cell_type":"markdown","metadata":{},"source":s.splitlines(keepends=True)})
     def code(s): cells.append({"cell_type":"code","metadata":{},"execution_count":None,"outputs":[],"source":s.splitlines(keepends=True)})
-    markdown("# Arabic function-calling assistant: QLoRA on Colab\nSelect **Runtime → Change runtime type → T4 GPU**. This notebook is unexecuted. The pilot checks infrastructure only; full training requires human approvals and a frozen golden set. Download outputs before ending the runtime.")
-    markdown("## 1. Load the project directly from GitHub\nThis clones the public repository and records the exact commit. Human review and the golden freeze must already be committed and pushed. No ZIP upload or GitHub token is needed. Select a T4 GPU runtime; no paid plan is required, but GPU availability is not guaranteed.")
+    markdown("# Arabic function-calling assistant: QLoRA on Colab\nSelect **Runtime → Change runtime type → T4 GPU**. This notebook is unexecuted. The pilot checks infrastructure only; this authorized experimental run uses frozen AI-reviewed data with partial human review. It is not a human-validated benchmark. Download outputs before ending the runtime.")
+    markdown("## 1. Load the project directly from GitHub\nThis clones the public repository and records the exact commit. The AI replay, tokenizer audit and experimental freeze must already be committed and pushed. Human approvals remain separate. No ZIP upload or GitHub token is needed. Select a T4 GPU runtime; no paid plan is required, but GPU availability is not guaranteed.")
     code('''from google.colab import files
 from pathlib import Path
 import os, sys, subprocess, json
@@ -27,7 +27,7 @@ os.chdir(project)
 GIT_COMMIT = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
 print('Source commit:',GIT_COMMIT)
 subprocess.run([sys.executable,'-m','scripts.review_data','status'],check=True)
-subprocess.run([sys.executable,'-m','scripts.review_data','ready'],check=True)
+subprocess.run([sys.executable,'-m','scripts.experimental_review','check'],check=True)
 ''')
     markdown("## 2. Install the pinned training dependencies\nIf Colab requests a runtime restart, restart it, then rerun the imports/change-directory and output-location cells. GPU packages are deliberately separate from local UI requirements.")
     code('''# Text-only model: remove Colab's optional audio/vision packages to avoid mismatched Torch extensions.
@@ -41,7 +41,7 @@ os.chdir('/content/NLP-project')
 import torch
 assert torch.cuda.is_available(), 'Choose a GPU runtime'
 print(torch.cuda.get_device_name())
-subprocess.run([sys.executable, '-m', 'scripts.review_data', 'ready'], check=True)
+subprocess.run([sys.executable, '-m', 'scripts.experimental_review', 'check'], check=True)
 ''')
     markdown("## Save checkpoints outside the temporary runtime\nRecommended: save to your Google Drive. Colab will ask you to authorize the mount; complete that yourself. This notebook writes only a new run folder under `MyDrive/NLP-project-runs`. Set `SAVE_TO_DRIVE=False` only if you will download artifacts before the runtime ends. Reuse a previous RUN_DIR only when resuming its matching checkpoint.")
     code('''from datetime import datetime, timezone
@@ -59,7 +59,7 @@ ADAPTER = RUN_DIR / 'adapter'
 print('Save this path to resume later:', RUN_DIR)
 ''')
     markdown("## 3. Ten-step pilot\nPermits draft data only for a smoke test. These outputs cannot be reported as final trained results. Running this cell again needs a new output path.")
-    code("subprocess.run([sys.executable, '-m', 'scripts.train', '--pilot', '--output', str(PILOT)], check=True)\n")
+    code("subprocess.run([sys.executable, '-m', 'scripts.train', '--pilot', '--experimental-ai-reviewed', '--output', str(PILOT)], check=True)\n")
     markdown("## 4. Build the pinned converter and quantizer\nPin llama.cpp to release **b7180**, and record the resolved commit. Use matching Windows release binaries for local inference. This downloads and builds open-source tools in the Colab runtime.")
     code('''llama = Path('/content/llama.cpp')
 if not llama.exists():
@@ -75,9 +75,11 @@ subprocess.run(['cmake','--build',str(llama/'build'),'--config','Release','-j','
 files.download('models/pilot/model-Q4_K_M.gguf')
 ''')
     markdown("## 5. Local pilot check before full training\nOn Windows, run `llama-server -m <downloaded pilot GGUF> --host 127.0.0.1 --port 8080 -c 8192 --jinja`, then `python -m scripts.smoke_model`. The pilot may fail semantic routing; record whether the server loads and returns valid output. Do not claim a semantic pass if it fails. Full training begins only after local export/load feasibility is established.")
-    markdown("## 6. Full reviewed-data training\nHuman approvals and the frozen test are checked again. The run evaluates and saves every 50 optimizer steps, keeping the best validation-loss checkpoint and recent recovery checkpoints. Do not change approvals to bypass the gate. For recovery, restore RUN_DIR/ADAPTER to the old run and set RESUME_CHECKPOINT to its `checkpoint-N` folder; code/data hashes must match.")
-    code('''RESUME_CHECKPOINT = None
-command = [sys.executable,'-m','scripts.train','--output',str(ADAPTER)]
+    markdown("## 6. Full experimental training\nThe AI review hashes and experimental freeze are checked again. Human review is incomplete and this limitation is recorded in run metadata. The run evaluates and saves every 50 optimizer steps, keeping the best validation-loss checkpoint and recent recovery checkpoints. Do not relabel AI review as human approval. For recovery, restore RUN_DIR/ADAPTER to the old run and set RESUME_CHECKPOINT to its `checkpoint-N` folder; code/data hashes must match.")
+    code('''LOCAL_PILOT_VERIFIED = False  # Set True only after the exported pilot loads locally.
+assert LOCAL_PILOT_VERIFIED, 'Complete the local pilot export/load check before full training'
+RESUME_CHECKPOINT = None
+command = [sys.executable,'-m','scripts.train','--experimental-ai-reviewed','--output',str(ADAPTER)]
 if RESUME_CHECKPOINT:
     command += ['--resume-from',str(RESUME_CHECKPOINT)]
 subprocess.run(command,check=True)

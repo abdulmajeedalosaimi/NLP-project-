@@ -34,3 +34,10 @@ latency, peak model memory, actual baseline/fine-tuned/system scores and failure
 Record limitations even if metrics improve. The deterministic application renderer
 and confirmation safeguards are application components, not learned capabilities.
 No benchmark target should be substituted for a measured score.
+
+## Experimental review disclosure
+
+The user authorized AI-reviewed experimental training on 2026-12-12 with only
+partial human dataset review. This is not a fully human-reviewed dataset or an
+independently human-validated benchmark. No trained model is available yet.
+Future experimental artifacts must retain this limitation and their run metadata.

@@ -61,8 +61,13 @@ def main():
     p.add_argument("--model-file",required=True); p.add_argument("--output",required=True)
     p.add_argument("--server-pid",type=int,help="Optional llama-server PID for lifetime peak RAM measurement")
     p.add_argument("--allow-draft",action="store_true",help="Diagnostic only; never submission evidence")
+    p.add_argument("--experimental-ai-reviewed",action="store_true",help="Evaluate the frozen AI-reviewed experiment with explicit evidence labeling")
     args=p.parse_args()
-    if not args.allow_draft: check_frozen()
+    if args.allow_draft and args.experimental_ai_reviewed: p.error('Choose draft or experimental, not both')
+    if args.experimental_ai_reviewed:
+        from scripts.experimental_review import check_experimental
+        check_experimental()
+    elif not args.allow_draft: check_frozen()
     output=Path(args.output)
     if output.exists(): raise SystemExit("Output exists. Use a new run path.")
     model_file=Path(args.model_file)
@@ -130,7 +135,7 @@ def main():
             peak=peak_process_memory(args.server_pid)
             memory_note="OS-reported lifetime peak working set for supplied model-server PID; excludes GPU VRAM."
         except OSError as exc: memory_note="Memory measurement failed: "+str(exc)
-    summary={"label":args.label,"evidence_status":"draft_diagnostic" if args.allow_draft else "frozen_test_automatic_scores",
+    summary={"label":args.label,"evidence_status":"ai_reviewed_experimental" if args.experimental_ai_reviewed else "draft_diagnostic" if args.allow_draft else "frozen_test_automatic_scores",
       "model_file":str(model_file.resolve()),"model_sha256":model_hash,
       "golden_sha256":hashlib.sha256((Path("data")/"golden.jsonl").read_bytes()).hexdigest(),
       "decoding":{"temperature":0,"seed":42,"max_tokens":512,"enable_thinking":False},
