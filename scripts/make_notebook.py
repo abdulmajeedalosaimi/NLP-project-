@@ -43,23 +43,46 @@ assert torch.cuda.is_available(), 'Choose a GPU runtime'
 print(torch.cuda.get_device_name())
 subprocess.run([sys.executable, '-m', 'scripts.experimental_review', 'check'], check=True)
 ''')
-    markdown("## Save checkpoints outside the temporary runtime\nRecommended: save to your Google Drive. Colab will ask you to authorize the mount; complete that yourself. This notebook writes only a new run folder under `MyDrive/NLP-project-runs`. Set `SAVE_TO_DRIVE=False` only if you will download artifacts before the runtime ends. Reuse a previous RUN_DIR only when resuming its matching checkpoint.")
-    code('''from datetime import datetime, timezone
-SAVE_TO_DRIVE = True
-if SAVE_TO_DRIVE:
-    from google.colab import drive
-    drive.mount('/content/drive')
-    run_root = Path('/content/drive/MyDrive/NLP-project-runs')
+    markdown("## Private Hugging Face checkpoint backups\nNo Google Drive mount is used. Create a Hugging Face write token and add it as a Colab secret named `HF_TOKEN` with notebook access, or enter it in the hidden prompt. Never paste it into a code cell. The repository is created under the authenticated account and must be private. Checkpoints upload synchronously after each save (pilot step 10; full run every 50 optimizer steps), including optimizer/scheduler/RNG state. A disconnect can lose work since the last completed upload. Upload failures stop training; existing local files remain. Remote checkpoints are retained, so monitor repository storage. Save the run ID and Git commit for recovery.")
+    code('''from pathlib import Path
+from datetime import datetime, timezone
+from getpass import getpass
+import os, uuid
+from huggingface_hub import HfApi
+from scripts.hub_backup import prepare_repo, restore, backup, run_path
+try:
+    from google.colab import userdata
+    hf_token = userdata.get('HF_TOKEN')
+except Exception:
+    hf_token = getpass('Hugging Face write token (hidden): ')
+if not hf_token:
+    raise ValueError('A Hugging Face write token is required')
+os.environ['HF_TOKEN'] = hf_token
+del hf_token
+hub = HfApi()
+HF_REPO = hub.whoami()['name'] + '/arabic-service-assistant-private'
+prepare_repo(hub, HF_REPO)
+RESUME_RUN_ID = None  # Set an existing run ID to download its backups after a disconnect.
+run_root = Path('/content/NLP-project/outputs/hf-backups')
+if RESUME_RUN_ID:
+    RUN_ID = RESUME_RUN_ID
+    RUN_DIR = run_root / run_path(RUN_ID)
+    if RUN_DIR.exists() and any(RUN_DIR.iterdir()):
+        raise ValueError('Local run already exists; keep its files and reuse RUN_DIR instead of downloading over them')
+    RUN_DIR = restore(hub, HF_REPO, RUN_ID, run_root)
 else:
-    run_root = Path('/content/NLP-project/outputs/colab-runs')
-RUN_DIR = run_root / datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')
-RUN_DIR.mkdir(parents=True,exist_ok=False)
+    RUN_ID = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:8]
+    RUN_DIR = run_root / run_path(RUN_ID)
+    RUN_DIR.mkdir(parents=True, exist_ok=False)
 PILOT = RUN_DIR / 'pilot-adapter'
 ADAPTER = RUN_DIR / 'adapter'
-print('Save this path to resume later:', RUN_DIR)
+HUB_ARGS = ['--hub-repo', HF_REPO, '--hub-run-id', RUN_ID]
+print('Private backup repository:', HF_REPO)
+print('Save this run ID:', RUN_ID)
+print('Local working directory:', RUN_DIR)
 ''')
     markdown("## 3. Ten-step pilot\nPermits draft data only for a smoke test. These outputs cannot be reported as final trained results. Running this cell again needs a new output path.")
-    code("subprocess.run([sys.executable, '-m', 'scripts.train', '--pilot', '--experimental-ai-reviewed', '--output', str(PILOT)], check=True)\n")
+    code("subprocess.run([sys.executable, '-m', 'scripts.train', '--pilot', '--experimental-ai-reviewed', '--output', str(PILOT)] + HUB_ARGS, check=True)\n")
     markdown("## 4. Build the pinned converter and quantizer\nPin llama.cpp to release **b7180**, and record the resolved commit. Use matching Windows release binaries for local inference. This downloads and builds open-source tools in the Colab runtime.")
     code('''llama = Path('/content/llama.cpp')
 if not llama.exists():
@@ -79,7 +102,7 @@ files.download('models/pilot/model-Q4_K_M.gguf')
     code('''LOCAL_PILOT_VERIFIED = False  # Set True only after the exported pilot loads locally.
 assert LOCAL_PILOT_VERIFIED, 'Complete the local pilot export/load check before full training'
 RESUME_CHECKPOINT = None
-command = [sys.executable,'-m','scripts.train','--experimental-ai-reviewed','--output',str(ADAPTER)]
+command = [sys.executable,'-m','scripts.train','--experimental-ai-reviewed','--output',str(ADAPTER)] + HUB_ARGS
 if RESUME_CHECKPOINT:
     command += ['--resume-from',str(RESUME_CHECKPOINT)]
 subprocess.run(command,check=True)
@@ -91,10 +114,19 @@ print(json.loads((ADAPTER/'run.json').read_text()))
 subprocess.run([sys.executable,'-m','scripts.export_baseline','--run',str(ADAPTER/'run.json'),'--output','models/base',
                 '--llama-cpp',str(llama),'--quantize-binary',str(llama/'build/bin/llama-quantize')],check=True)
 ''')
-    markdown("## 8. Save artifacts\nThe downloaded ZIP contains the actual adapter and training metadata. Download both GGUF files separately. No Hub upload happens automatically.")
+    markdown("## 8. Back up final artifacts privately\nThe adapter is already backed up by the training script. This cell also uploads the final and baseline Q4_K_M GGUF files and export metadata to the same private run, then offers local downloads. No public publication happens. The ZIP contains the adapter, metadata and retained training checkpoints.")
     code('''import shutil
 with (ADAPTER/'environment.txt').open('w') as environment:
     subprocess.run([sys.executable,'-m','pip','freeze'],stdout=environment,check=True)
+backup(hub, HF_REPO, ADAPTER, run_path(RUN_ID, 'adapter'))
+exports = RUN_DIR / 'exports'
+exports.mkdir(exist_ok=True)
+for source, name in [('models/merged/model-Q4_K_M.gguf','fine-tuned-Q4_K_M.gguf'),
+                     ('models/base/model-Q4_K_M.gguf','base-Q4_K_M.gguf'),
+                     ('models/merged/export.json','fine-tuned-export.json'),
+                     ('models/base/export.json','base-export.json')]:
+    shutil.copy2(source, exports / name)
+backup(hub, HF_REPO, exports, run_path(RUN_ID, 'exports'))
 shutil.make_archive('/content/trained-adapter','zip',ADAPTER)
 files.download('/content/trained-adapter.zip')
 files.download('models/merged/model-Q4_K_M.gguf')

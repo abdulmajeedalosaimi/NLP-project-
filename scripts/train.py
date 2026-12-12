@@ -28,7 +28,16 @@ def main():
     p=argparse.ArgumentParser(); p.add_argument("--pilot",action="store_true"); p.add_argument("--output",default="outputs/adapter")
     p.add_argument("--resume-from",help="Existing checkpoint within the same output directory")
     p.add_argument("--experimental-ai-reviewed",action="store_true",help="Explicit AI-reviewed experimental run, not human-reviewed evidence")
+    p.add_argument("--hub-repo",help="Private Hugging Face backup repository; authenticate via HF_TOKEN")
+    p.add_argument("--hub-run-id",help="Unique backup run ID")
     args=p.parse_args()
+    if bool(args.hub_repo)!=bool(args.hub_run_id):p.error('--hub-repo and --hub-run-id must be supplied together')
+    hub=None
+    if args.hub_repo:
+        from huggingface_hub import HfApi
+        from scripts.hub_backup import prepare_repo, backup, run_path
+        hub=HfApi();prepare_repo(hub,args.hub_repo)
+        remote_path=run_path(args.hub_run_id,'pilot-adapter' if args.pilot else 'adapter')
     audit()
     if args.experimental_ai_reviewed:
         from scripts.experimental_review import check_experimental
@@ -80,7 +89,17 @@ def main():
       save_strategy="steps",save_steps=10 if args.pilot else 50,
       load_best_model_at_end=True,metric_for_best_model="eval_loss",greater_is_better=False,
       save_total_limit=2,prediction_loss_only=True,report_to="none",seed=42,data_seed=42)
-    trainer=Trainer(model=model,args=settings,train_dataset=train_data,eval_dataset=val_data,
+    callbacks=[]
+    if hub:
+        from transformers import TrainerCallback
+        class PrivateBackupCallback(TrainerCallback):
+            def on_save(self, args, state, control, **kwargs):
+                # Synchronous: a failed upload stops the run instead of claiming recovery is safe.
+                backup(hub,cli_repo,output,remote_path)
+        cli_repo=args.hub_repo
+        callbacks.append(PrivateBackupCallback())
+        backup(hub,args.hub_repo,output,remote_path)
+    trainer=Trainer(model=model,args=settings,train_dataset=train_data,eval_dataset=val_data,callbacks=callbacks,
       data_collator=DataCollatorForSeq2Seq(tokenizer,padding=True,label_pad_token_id=-100),processing_class=tokenizer)
     start=time.perf_counter(); result=trainer.train(resume_from_checkpoint=args.resume_from); elapsed=time.perf_counter()-start
     trainer.save_model(str(output)); tokenizer.save_pretrained(output)
@@ -89,6 +108,7 @@ def main():
       "elapsed_seconds":elapsed,"gpu":torch.cuda.get_device_name(),"peak_gpu_bytes":torch.cuda.max_memory_allocated(),
       "metrics":result.metrics,"settings":settings.to_dict(),"provenance":provenance,"resumed_from":args.resume_from}
     (output/"run.json").write_text(json.dumps(metrics,indent=2,default=str),encoding="utf-8")
+    if hub:backup(hub,args.hub_repo,output,remote_path)
     print(json.dumps(metrics,indent=2,default=str))
 
 if __name__=="__main__": main()

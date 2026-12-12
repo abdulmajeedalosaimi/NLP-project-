@@ -117,9 +117,10 @@ results and frozen dataset hashes. The human-review instructions above remain
 the requirements for a separately human-reviewed run.
 
 The 10-step pilot is labeled **pilot_not_final** and checks infrastructure only.
-Verify its GGUF locally before full training. The notebook optionally saves
-checkpoints in your Google Drive (requires your authorization), every 50 optimizer
-steps during full training. Set `RESUME_CHECKPOINT` to an existing checkpoint to
+Verify its GGUF locally before full training. The notebook saves checkpoints to
+a private Hugging Face repository using your write token, every 50 optimizer
+steps during full training. No Google Drive mount is used. Set `RESUME_RUN_ID`
+to restore an uploaded run, then `RESUME_CHECKPOINT` to an existing checkpoint to
 resume the same run; the script verifies matching provenance. GPU integration
 and export are still untested until this pilot runs.
 
