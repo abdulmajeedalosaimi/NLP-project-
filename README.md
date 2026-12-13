@@ -136,7 +136,10 @@ base-model revision, runtime, GPU and settings are saved in `run.json`.
 Use the same pinned llama.cpp **b7180** checkout for baseline and fine-tuned exports. Record
 its Git revision. Follow the official build instructions at
 https://github.com/ggml-org/llama.cpp; install its converter requirements in the
-Colab export environment. This repository does not silently download executables.
+Colab export environment using `requirements-export-qwen.txt` with `--no-deps`.
+Do not install b7180's aggregate requirements: they pin Torch 2.6 and NumPy 1.26,
+which conflict with this training environment/Python 3.13. The Qwen converter
+uses llama.cpp's bundled `gguf-py`. This repository does not silently download executables.
 
 ```text
 python -m scripts.export_model --adapter outputs/adapter --output models/merged --llama-cpp /path/to/llama.cpp --quantize-binary /path/to/llama-quantize

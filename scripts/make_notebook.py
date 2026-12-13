@@ -89,7 +89,10 @@ if not llama.exists():
     subprocess.run(['git','clone','--depth','1','--branch','b7180','https://github.com/ggml-org/llama.cpp',str(llama)],check=True)
 revision = subprocess.check_output(['git','-C',str(llama),'rev-parse','HEAD'],text=True).strip()
 print('Converter revision:',revision)
-subprocess.run([sys.executable,'-m','pip','install','-c','requirements-train.txt','-r',str(llama/'requirements.txt')],check=True)
+# b7180's aggregate requirements pin torch 2.6 / NumPy 1.26, conflicting with
+# our training environment and Python 3.13. Qwen uses the bundled gguf-py.
+subprocess.run([sys.executable,'-m','pip','install','--no-deps','-r','requirements-export-qwen.txt'],check=True)
+subprocess.run([sys.executable,str(llama/'convert_hf_to_gguf.py'),'--help'],check=True)
 subprocess.run(['cmake','-S',str(llama),'-B',str(llama/'build'),'-DGGML_CUDA=OFF','-DLLAMA_CURL=OFF'],check=True)
 subprocess.run(['cmake','--build',str(llama/'build'),'--config','Release','-j','2','--target','llama-quantize'],check=True)
 ''')
