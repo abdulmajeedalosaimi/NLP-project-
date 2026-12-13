@@ -12,3 +12,6 @@ outputs/
 # Original course documents are local references, not project source.
 NLP Course Project Final Submission Guidelines.docx
 NLP_Customer_Support_Ticket_Router_Proposal (2).pdf
+
+# Local PDF rendering scratch files (preserved on disk).
+/tmp/pdfs/

@@ -7,6 +7,12 @@ separate confirmation event enforced in application code.
 
 ## Current status
 
+**Training and export completed (2026-12-13).** See
+[the colleague handoff](docs/HANDOFF_2026-12-13.md) for verified Hugging Face
+artifact paths, measured training facts and local evaluation commands. The final
+adapter and both GGUFs are present in the private Hub repository. Local inference,
+golden evaluation, the final report/video and teammate Hub access remain pending.
+
 **Authorized experimental path (2026-12-12):** the user selected AI-reviewed
 training with partial human review. The Colab notebook now uses
 `scripts.experimental_review check` and `--experimental-ai-reviewed`. The
@@ -18,8 +24,8 @@ human-validated benchmark evidence. See `docs/EXPERIMENTAL_TRAINING.md`.
 - Implemented: Arabic Streamlit chat, five tools, mock persistence, confirmation,
   local llama.cpp client, draft datasets, review/freeze gates, QLoRA training,
   adapter merge/export, evaluation and automated tests.
-- **Not yet completed:** human dataset review, final golden freeze, GPU training,
-  a trained adapter/GGUF, real model benchmarks, final report/video, Hub publishing.
+- **Not yet completed:** full human dataset review and human-reviewed golden freeze,
+  local model checks, real model benchmarks, final report/video and teammate Hub access.
 - The default rules mode tests the UI only. It is not a trained language model.
 - Generated datasets contain repeated template patterns. They are drafts requiring
   team review and independent rewriting, especially the golden test.

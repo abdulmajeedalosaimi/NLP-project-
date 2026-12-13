@@ -8,10 +8,9 @@ tags:
 - function-calling
 - qlora
 ---
-# Arabic service assistant adapter — NOT TRAINED YET
+# Arabic service assistant adapter — experimental trained model
 
-This is a model-card template. No adapter or measured model performance exists yet.
-Replace this status only after actual training and export.
+Training and GGUF export completed on 2026-12-13. Downstream model performance has not yet been measured.
 
 Base: Qwen3-1.7B (1.7B parameters), Apache-2.0 according to its official model card:
 https://huggingface.co/Qwen/Qwen3-1.7B. Record the exact resolved base revision from
@@ -39,5 +38,13 @@ No benchmark target should be substituted for a measured score.
 
 The user authorized AI-reviewed experimental training on 2026-12-12 with only
 partial human dataset review. This is not a fully human-reviewed dataset or an
-independently human-validated benchmark. No trained model is available yet.
+independently human-validated benchmark. The trained model remains experimental.
 Future experimental artifacts must retain this limitation and their run metadata.
+# Verified run update - 2026-12-13
+
+Training and GGUF export are complete for experimental run
+`20261213-100505-356e207b`. The private Hub contains the final adapter, recovery
+checkpoints, fine-tuned/base GGUFs and metadata. See `HANDOFF_2026-12-13.md` and
+`runs/20261213-100505-356e207b/fine-tuned-export.json` for measured facts.
+Downstream model evaluation
+and local loading are still pending. Training loss must not be reported as accuracy.

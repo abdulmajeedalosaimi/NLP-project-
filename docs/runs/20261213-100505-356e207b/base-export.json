@@ -1,0 +1,6 @@
+{
+  "base_model": "Qwen/Qwen3-1.7B",
+  "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "llama_cpp_revision": "efaaccdd69cd9db777584c2a062f70c0526a6fb5",
+  "quantization": "Q4_K_M"
+}
