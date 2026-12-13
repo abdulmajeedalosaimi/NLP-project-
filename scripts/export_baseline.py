@@ -1,4 +1,7 @@
 import argparse
+import os
+os.environ["USE_TF"] = "0"
+os.environ["USE_FLAX"] = "0"
 import json
 import subprocess
 import sys

@@ -1,5 +1,8 @@
 """Merge an actual trained adapter and optionally convert using a supplied llama.cpp checkout."""
 import argparse
+import os
+os.environ["USE_TF"] = "0"
+os.environ["USE_FLAX"] = "0"
 import json
 import subprocess
 import sys

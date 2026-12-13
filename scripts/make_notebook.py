@@ -11,6 +11,8 @@ def main():
     code('''from google.colab import files
 from pathlib import Path
 import os, sys, subprocess, json
+os.environ['USE_TF'] = '0'
+os.environ['USE_FLAX'] = '0'
 REPO = 'https://github.com/abdulmajeedalosaimi/NLP-project-.git'
 REVISION = 'main'  # Set a full commit SHA here to reproduce an earlier reviewed run.
 project = Path('/content/NLP-project')
@@ -37,6 +39,8 @@ subprocess.run([sys.executable, '-m', 'pip', 'install', '-r', 'requirements-trai
     code('''from pathlib import Path
 from google.colab import files
 import os, sys, subprocess, json
+os.environ['USE_TF'] = '0'
+os.environ['USE_FLAX'] = '0'
 os.chdir('/content/NLP-project')
 import torch
 assert torch.cuda.is_available(), 'Choose a GPU runtime'

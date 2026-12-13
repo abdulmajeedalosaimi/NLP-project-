@@ -1,5 +1,8 @@
 """Colab QLoRA training, explicit assistant-only loss with Qwen's non-thinking template."""
 import argparse
+import os
+os.environ["USE_TF"] = "0"
+os.environ["USE_FLAX"] = "0"
 import json
 import time
 import hashlib

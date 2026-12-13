@@ -2,4 +2,4 @@
 # Reuse the training environment's torch, transformers, numpy, PyYAML and tqdm.
 # Install with --no-deps; do not install llama.cpp's aggregate requirements.
 sentencepiece==0.2.1
-protobuf==5.29.5
+protobuf==6.31.1
