@@ -62,6 +62,8 @@ def main():
     p.add_argument("--server-pid",type=int,help="Optional llama-server PID for lifetime peak RAM measurement")
     p.add_argument("--allow-draft",action="store_true",help="Diagnostic only; never submission evidence")
     p.add_argument("--experimental-ai-reviewed",action="store_true",help="Evaluate the frozen AI-reviewed experiment with explicit evidence labeling")
+    p.add_argument("--device",choices=["cuda"],help="Use local PyTorch GGUF backend for batched decoding")
+    p.add_argument("--batch",type=int,default=8)
     args=p.parse_args()
     if args.allow_draft and args.experimental_ai_reviewed: p.error('Choose draft or experimental, not both')
     if args.experimental_ai_reviewed:
@@ -72,8 +74,15 @@ def main():
     if output.exists(): raise SystemExit("Output exists. Use a new run path.")
     model_file=Path(args.model_file)
     if not model_file.is_file(): raise SystemExit("Provide the GGUF file actually served by llama-server.")
-    backend=LlamaBackend(args.url)
-    if not backend.health(): raise SystemExit("Local model server is not ready")
+    if args.device:
+        import os
+        from scripts.batch_local import Local
+        args.server_pid=os.getpid()
+        backend=Local(model_file,args.device,args.batch,output)
+        backend.prepare(list(rows("golden")),args.label=="full_system",fixture,substitute,FixedBackend)
+    else:
+        backend=LlamaBackend(args.url)
+        if not backend.health(): raise SystemExit("Local model server is not ready")
     records=[]; pairs=[]; latencies=[]; valid=0; exact=0; arguments_exact=0; calls=0
     for row in rows("golden"):
         gold_backend=FixedBackend()
@@ -92,6 +101,7 @@ def main():
                 continue
             expected=validate(step["expected"])
             start=time.perf_counter(); before=engine.store.db.total_changes
+            raw=None; response=None
             try:
                 if args.label=="full_system":
                     response=engine.turn(step["user"])
@@ -104,10 +114,15 @@ def main():
                     response=engine.turn(step["user"])
                 valid+=1
             except Exception as exc:
-                predicted={"type":"invalid"}; response={"error":type(exc).__name__}
+                predicted={"type":"invalid"}; response=response or {"error":type(exc).__name__}
                 if args.label!="full_system":
                     gold_backend.action=expected; engine.turn(step["user"])
-            elapsed=time.perf_counter()-start; latencies.append(elapsed)
+            elapsed=time.perf_counter()-start
+            if args.device:
+                if backend.missing: raise RuntimeError("Unmatched inference prompt")
+                elapsed=backend.last["seconds"]
+                raw=backend.last["raw"]
+            latencies.append(elapsed)
             pairs.append((label(expected),label(predicted)))
             correct=matches(predicted,expected)
             if expected["type"]=="tool_call":
@@ -122,7 +137,7 @@ def main():
                 else:
                     passed &= engine.store.db.total_changes==before
             success &= passed
-            events.append({"user":step["user"],"expected":expected,"predicted":predicted,"response":response,"passed":passed,"seconds":elapsed})
+            events.append({"user":step["user"],"model_text":raw,"expected":expected,"predicted":predicted,"response":response,"passed":passed,"seconds":elapsed})
         records.append({"id":row["id"],"category":row["category"],"automated_success":bool(success),"human_semantic_review":"pending","events":events})
         engine.store.db.close()
     f1,per_label=macro_f1(pairs)
@@ -136,9 +151,10 @@ def main():
             memory_note="OS-reported lifetime peak working set for supplied model-server PID; excludes GPU VRAM."
         except OSError as exc: memory_note="Memory measurement failed: "+str(exc)
     summary={"label":args.label,"evidence_status":"ai_reviewed_experimental" if args.experimental_ai_reviewed else "draft_diagnostic" if args.allow_draft else "frozen_test_automatic_scores",
-      "model_file":str(model_file.resolve()),"model_sha256":model_hash,
+      "model_file":model_file.name,"model_sha256":model_hash,
       "golden_sha256":hashlib.sha256((Path("data")/"golden.jsonl").read_bytes()).hexdigest(),
-      "decoding":{"temperature":0,"seed":42,"max_tokens":512,"enable_thinking":False},
+      "timing":"amortized batch seconds per prompt" if args.device else "wall seconds per request",
+      "decoding":{"runtime":args.device or "llama.cpp","batch":args.batch if args.device else 1,"temperature":0,"seed":42,"max_tokens":128 if args.device else 512,"enable_thinking":False},
       "turns":len(pairs),"valid_output_rate":valid/len(pairs),"action_macro_f1":f1,"per_label_f1":per_label,
       "function_macro_f1":function_f1,"confusion_counts":[{"expected":a,"predicted":b,"count":n} for (a,b),n in Counter(pairs).items()],
       "exact_function_and_arguments":exact/calls,"automated_conversation_success":sum(r["automated_success"] for r in records)/len(records),
