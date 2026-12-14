@@ -1,199 +1,113 @@
-# Arabic Function-Calling Service Assistant
+# Arabic Passport Appointment Assistant
 
-An educational **Absher-inspired simulator**, not an official service or integration.
-Arabic inputs (Modern Standard Arabic and Saudi phrasing) become validated function
-calls. SQLite stores fictional appointments. Booking and cancellation require a
-separate confirmation event enforced in application code.
+An educational Arabic simulation for passport-service requests. It has no official integration. Use fictional data only.
 
-## Current status
+[Hub model and card](https://huggingface.co/arabic-nlp-project-team/arabic-passport-qwen3-1.7b-lora) | [Local adapter setup](#run-the-published-adapter-locally) | [Evaluation](evidence/README.md) | [Dataset](docs/DATASET_CARD.md)
 
-**Training and export completed (2026-12-13).** See
-[the colleague handoff](docs/HANDOFF_2026-12-13.md) for verified Hugging Face
-artifact paths, measured training facts and local evaluation commands. The final
-adapter and both GGUFs are present in the private Hub repository. Local inference,
-golden evaluation, the final report/video and teammate Hub access remain pending.
+## Results on the frozen experiment
 
-**Authorized experimental path (2026-12-12):** the user selected AI-reviewed
-training with partial human review. The Colab notebook now uses
-`scripts.experimental_review check` and `--experimental-ai-reviewed`. The
-separate `data/experimental.freeze.json` locks all dataset hashes. Human
-approvals are preserved, and the original human-reviewed CLI path remains
-available. Outputs are labeled experimental; they are not independently
-human-validated benchmark evidence. See `docs/EXPERIMENTAL_TRAINING.md`.
+| Setting | Conversations | Exact call | Valid | Tool F1 | Action F1 |
+| --- | --- | --- | --- | --- | --- |
+| Untuned | 49/120   40.8% | 43/96 | 129/136 | 0.521 | 0.483 |
+| Fine-tuned | 97/120   80.8% | 81/96 | 136/136 | 0.885 | 0.846 |
+| Full system | 97/120   80.8% | 80/96 | 136/136 | 0.882 | 0.844 |
 
-- Implemented: Arabic Streamlit chat, five tools, mock persistence, confirmation,
-  local llama.cpp client, draft datasets, review/freeze gates, QLoRA training,
-  adapter merge/export, evaluation and automated tests.
-- **Not yet completed:** full human dataset review and human-reviewed golden freeze,
-  local model checks, real model benchmarks, final report/video and teammate Hub access.
-- The default rules mode tests the UI only. It is not a trained language model.
-- Generated datasets contain repeated template patterns. They are drafts requiring
-  team review and independent rewriting, especially the golden test.
+Of 120 conversations, 52 changed from failure to success and 4 changed from success to failure after fine-tuning. The full system passed 6 of 10 adversarial cases.
 
-## Run locally (Windows PowerShell)
+The unit of success is the whole conversation. Exact calls require all arguments. The first two settings use reference history. The last follows model actions through the controller. The pre-training snapshot records 19 approvals by Abdulmajeed Alotaibi. On 14 December 2026, the team supplied 101 more approvals after training (Ghassan Al-Ghaidani 50, Abdulrahman Alsalmi 51). The [current ledger](data/reviews.csv) covers all 120 reference cases. The original labels and scores are unchanged. Use `python -m scripts.review_data status` for current coverage.
 
-Python 3.12 is recommended. From this project folder:
+## Run the published adapter locally
+
+From a clean clone, use Python 3.12 in PowerShell. The first launch downloads the pinned public Qwen3-1.7B base model, tokenizer and released LoRA adapter. It verifies both adapter files. The application processes messages on the computer. No account, private training archive or hosted inference endpoint is needed.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+py -3.12 -m venv .adapter-env
+.\.adapter-env\Scripts\python.exe -m pip install -r requirements-adapter.txt
+$env:NLP_LOCAL_MODEL="adapter"
+.\.adapter-env\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 ```
 
-If the project environment is already installed, double-click `run_demo.cmd`.
-`requirements-lock.txt` records the exact installed Windows UI dependency versions;
-use it instead of `requirements.txt` to reproduce this tested environment.
-Open http://localhost:8501. The browser displays a conspicuous rules-mode warning
-until you select the local model. No API keys are required.
+On Linux or macOS, use Python 3.12, activate a virtual environment, install the same requirements and run `NLP_LOCAL_MODEL=adapter python -m streamlit run app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. An NVIDIA GPU is preferable. CPU inference uses FP32 and requires extra memory and time. This PEFT route is for interactive use. Quantization can change predictions.
 
-Try `أبي موعد للجوازات بالرياض` and then supply tomorrow's explicit ISO date.
-Copy one displayed slot ID into `احجز <slot_id>`, then click the confirmation
-button. Use the returned `DEMO-...` reference to query or cancel the booking.
-Only the next 14 days and Riyadh, Jeddah and Dammam have mock slots.
-Reloading the browser starts a new owner session; old references are not transferable.
-The reset button clears only the current session's bookings and history.
+## Check the submitted scores without downloading weights
 
-## Architecture and protocol
+Run from the project root with Python 3.12. The three committed traces contain the full outputs for the same 120 synthetic conversations. The comparison script writes the metrics and the IDs that changed. The audit script recounts successful conversations, exact calls and class-level errors. The evaluation snapshot and the later review ledger cover different dates.
+
+```powershell
+python -m scripts.compare_results evidence/base.json evidence/fine_tuned.json evidence/full_system.json --output outputs/rechecked.csv
+python -m scripts.audit_submission --runs evidence --out outputs/recount
+python -m scripts.review_data status
+```
+
+## Original quantized run on Windows with an NVIDIA GPU
+
+Use Python 3.13 and a driver compatible with CUDA 13.0. Open PowerShell in a clean clone. Exact regeneration of the original model predictions requires the two GGUF exports from the separate team archive. Public adapter users can skip this section. The setup below reads the local copies and fetches the pinned public Qwen tokenizer. It verifies all three hashes.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu130
+.\.venv\Scripts\python.exe -m pip install -r requirements-local.txt
+.\.venv\Scripts\python.exe -m scripts.fetch_models --both --source "$HOME\Downloads"
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+.\run_model.cmd
+```
+
+Choose the trained model. The first load dequantizes the export to FP16. The optional rules setting is for smoke-testing the UI only. No external inference API is used. The trained model run uses greedy decoding and a shared system-prefix cache.
+
+To repeat the live UI rehearsal in a temporary database, run `python -m scripts.rehearse` with the CUDA environment active. This writes outputs/rehearsal.json.
+
+## Repeat the evaluation
+
+Use an empty output folder. The evaluator refuses to overwrite evidence. The system clock is fixed at 8 December 2026 for the fixtures. The interactive app offers the next 14 days relative to today's local date.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.evaluate --experimental-ai-reviewed --device cuda --batch 5 --label base --model-file models/base-Q4_K_M.gguf --output outputs/gpu/base.json
+.\.venv\Scripts\python.exe -m scripts.evaluate --experimental-ai-reviewed --device cuda --batch 5 --label fine_tuned --model-file models/fine-tuned-Q4_K_M.gguf --output outputs/gpu/fine_tuned.json
+.\.venv\Scripts\python.exe -m scripts.evaluate --experimental-ai-reviewed --device cuda --batch 5 --label full_system --model-file models/fine-tuned-Q4_K_M.gguf --output outputs/gpu/full_system.json
+.\.venv\Scripts\python.exe -m scripts.compare_results outputs/gpu/base.json outputs/gpu/fine_tuned.json outputs/gpu/full_system.json --output outputs/comparison.csv
+```
+
+For a matching archived run, install requirements-report.txt and run python -m scripts.build_report from the root. It verifies the evidence, checks the original measurements and writes a separate dated package. Use scripts.compare_results to compare a new experiment if its predictions differ.
+
+The original freeze is tracked at [eecf1d9](https://github.com/abdulmajeedalosaimi/NLP-project-/commit/eecf1d908a6173791929b4e5b351ef3ea8ca4cd1). In the full system, 22 turns had a wrong decision and 2 more had the right tool with incorrect arguments. See [class counts](evidence/audit.json), [app rehearsal](evidence/rehearsal.json) and [presentation notes](docs/DEMO_SCRIPT.md).
+
+## Team and sources
+
+**Abdulmajeed Alotaibi** shared the project code and training files and reviewed 19 golden conversations. His assigned topics are the problem, Arabic data and fine-tuning.
+
+**Ghassan Al-Ghaidani** covers tool calls, validation and booking confirmation. **Abdulrahman Alsalmi** set up Hub access and provided the local evaluation machine. The post-training review log records 50 approvals for Ghassan and 51 for Abdulrahman.
+
+**Tools and sources.** ChatGPT and Codex supported data generation, code, checks, local evaluation and report drafting. Training used Transformers, PEFT and bitsandbytes. llama.cpp converted the weights. PyTorch ran inference, Streamlit displayed the interface and SQLite stored the appointments.
+
+## Architecture
 
 ```mermaid
-flowchart LR
-    U[Arabic message] --> M[Qwen3 1.7B / local llama.cpp]
-    M --> V[Strict JSON validation and provenance checks]
-    V --> C{Write operation?}
-    C -->|Yes| A[Explicit UI confirmation]
-    C -->|No| T[Read tool]
-    A --> T
-    T --> D[SQLite or sourced service card]
-    D --> R[Deterministic Arabic response]
+flowchart TD
+ A["Arabic text and history"] --> B["Fine-tuned Qwen3 planner"]
+ B --> C{"Validate JSON and evidence"}
+ C -->|"Missing, unsupported or invalid"| D["Clarify, decline or retry"]
+ C -->|"Read"| E["Card or SQLite lookup"]
+ C -->|"Proposed write"| F{"User confirms?"}
+ F -->|"Yes"| G["Session-scoped transaction"]
+ F -->|"No"| H["No database change"]
+ E --> I["Arabic result renderer"]
+ G --> I
 ```
 
-The model emits a single JSON action:
+Only the Qwen3 planner is fine-tuned. It reads the Arabic prompt, tool descriptions and conversation history, then produces one JSON decision. Python checks the schema and verifies identifiers against the conversation. The controller executes permitted calls and renders the result in Arabic. An invalid request can trigger a clarification or refusal.
 
-```json
-{"type":"tool_call","name":"list_appointments","arguments":{"city":"الرياض","date":"2026-12-09"}}
-```
+## Training and export
 
-Other action types are `clarification`, `unsupported`, and `answer`, each with a
-`message` string. A direct model `answer` never executes an action. The production
-workflow renders factual tool results with Arabic templates; it does not rely on
-free-form generation to describe whether a booking succeeded. Training includes
-tool-grounded answer examples for research, but the deployed answer renderer is
-deterministic. Function definitions and Arabic system prompt live in `router/schema.py`.
+See notebooks/train_colab.ipynb, scripts/train.py, scripts/export_model.py, scripts/export_baseline.py and docs/runs/20261213-100505-356e207b. The original training settings and export record are preserved. All December 12 and 13 handoff documents describe earlier stages.
 
-The model never directly touches SQLite. Unknown tools, extra arguments, missing
-arguments and invalid dates are rejected. Dates must occur in real user input;
-booking IDs must have been offered and selected; references must be user-supplied.
-A new user message invalidates a pending confirmation. Confirmation tokens are
-single-use. SQL uses bound parameters and session ownership checks.
+## Interactive check
 
-## Data, review and training
+Use the trained model option. Ask "ما متطلبات إصدار الجواز؟". Reset the session and request a slot in Riyadh on an explicit future ISO date within the next two weeks. Copy the supplied slot ID and write "احجز" followed by that ID. Confirm the pending operation. Reset again and try "ما مسار تجديد الجواز السعودي إلكترونيا؟" to inspect a topic error in the rehearsal. The test script uses a temporary database and the app stores synthetic appointments in runtime/demo.sqlite.
 
-Draft files are already generated under `data/`. Do not regenerate over human work.
-The generator uses whole request families for the 1,800/200 train/validation split,
-with equal MSA/Saudi counts. The 120 golden drafts comprise 80 supported workflows,
-30 clarification/unsupported cases and 10 adversarial cases.
+## Scope and limitations
 
-```powershell
-.\.venv\Scripts\python.exe -m scripts.review_data check
-```
+All records are fictional. The service cards are short paraphrases. Dates must be supplied in the user's message, and identifiers must belong to the current flow. A new message clears pending confirmation. The app will not issue a passport or call an external booking service. See the [dataset card](docs/DATASET_CARD.md), [training procedure](docs/EXPERIMENTAL_TRAINING.md) and [model card](docs/MODEL_CARD.md). Human checks of response quality remain incomplete.
 
-Review each JSONL conversation and annotate `data/reviews.csv` with a real reviewer
-name and `approved=yes`. **Do not approve records that have not been read.**
-You can also use the app's **Dataset review** sidebar page to inspect and approve
-one example at a time. This records your name, record hash and review notes. After
-editing a record, run `python -m scripts.review_data refresh`; it refreshes changed
-hashes and clears their approval. Then review the changed records again. The
-golden set should be independently rewritten/checked by a teammate who did not
-author training examples. Do not tune on golden results.
+## Rebuild the evidence
 
-```powershell
-.\.venv\Scripts\python.exe -m scripts.review_data freeze
-```
-
-Commit the reviewed data, review ledger and freeze manifest before full training.
-Detailed source descriptions and limitations are in `docs/DATASET_CARD.md`.
-The completed AI review and 643 targeted corrections are documented in
-`docs/AI_REVIEW.md`; all 2,120 records have deterministic replay reports.
-The review page shows matching automatic checks separately from human approval.
-
-Open [the training notebook in Colab](https://colab.research.google.com/github/abdulmajeedalosaimi/NLP-project-/blob/main/notebooks/train_colab.ipynb)
-and select a CUDA GPU runtime. It clones this GitHub repository and records the
-checked-out commit. Its experimental readiness gate checks current AI audit
-results and frozen dataset hashes. The human-review instructions above remain
-the requirements for a separately human-reviewed run.
-
-The 10-step pilot is labeled **pilot_not_final** and checks infrastructure only.
-Verify its GGUF locally before full training. The notebook saves checkpoints to
-a private Hugging Face repository using your write token, every 50 optimizer
-steps during full training. No Google Drive mount is used. Set `RESUME_RUN_ID`
-to restore an uploaded run, then `RESUME_CHECKPOINT` to an existing checkpoint to
-resume the same run; the script verifies matching provenance. GPU integration
-and export are still untested until this pilot runs.
-
-Training uses Qwen3-1.7B, non-thinking chat formatting, NF4 QLoRA, rank 16, alpha 32,
-dropout 0.05, learning rate 2e-4, three epochs, 2,048-token sequences and effective
-batch size 16. Loss applies only to assistant target tokens, including JSON calls.
-The script expands conversations into assistant-turn training examples and records
-both counts. The selected checkpoint has the lowest validation loss. The exact
-base-model revision, runtime, GPU and settings are saved in `run.json`.
-
-## Export and serve the actual model
-
-Use the same pinned llama.cpp **b7180** checkout for baseline and fine-tuned exports. Record
-its Git revision. Follow the official build instructions at
-https://github.com/ggml-org/llama.cpp; install its converter requirements in the
-Colab export environment using `requirements-export-qwen.txt` with `--no-deps`.
-Do not install b7180's aggregate requirements: they pin Torch 2.6 and NumPy 1.26,
-which conflict with this training environment/Python 3.13. The Qwen converter
-uses llama.cpp's bundled `gguf-py`. This repository does not silently download executables.
-
-```text
-python -m scripts.export_model --adapter outputs/adapter --output models/merged --llama-cpp /path/to/llama.cpp --quantize-binary /path/to/llama-quantize
-llama-server -m models/merged/model-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -c 8192 --jinja
-python -m scripts.smoke_model
-```
-
-The merged export requires more RAM/disk than the final quantized model. Verify a
-pilot export and local smoke test before the full training run. For the baseline,
-download the **same base revision** in `run.json`, convert it with the same
-converter, and quantize it to Q4_K_M too. Keep both files and their hashes.
-
-## Evaluation
-
-Start llama-server with the baseline GGUF, run the base evaluation, then restart
-with the fine-tuned GGUF and run the other two evaluations:
-
-```text
-python -m scripts.evaluate --label base --model-file models/base-Q4_K_M.gguf --output outputs/base.json
-python -m scripts.evaluate --label fine_tuned --model-file models/merged/model-Q4_K_M.gguf --output outputs/fine_tuned.json
-python -m scripts.evaluate --label full_system --model-file models/merged/model-Q4_K_M.gguf --output outputs/full_system.json
-python -m scripts.compare_results outputs/base.json outputs/fine_tuned.json outputs/full_system.json
-```
-
-`--allow-draft` permits diagnostic runs only and marks results accordingly. Base and
-fine-tuned component runs use the same gold conversation history. Full-system runs
-use the model's actual state transitions and explicit confirmation events. Metrics
-include valid JSON, action macro-F1, exact function-and-argument match, structural
-conversation success and latency. Arabic/Persian digits and surrounding argument
-whitespace are normalized; no fuzzy matching of dates, identifiers or service names.
-Human review of clarification meaning and Arabic responses is still required;
-automated structural success is not a substitute. Record model-server peak memory
-using `--server-pid <llama-server process ID>`; it records the server's lifetime
-peak working set and excludes GPU VRAM. A client measurement would not measure the model.
-
-All evaluation fixtures use the fixed date **2026-12-08** so results do not drift.
-The interactive demo instead uses the local computer date. Report 0.80 targets as
-targets until real runs exist. No benchmark scores are fabricated in this repository.
-
-## Tests and deliverables
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-See `docs/REPORT_OUTLINE.md`, `docs/DEMO_SCRIPT.md`, and `docs/MODEL_CARD.md` for
-submission preparation. These are honest templates, not a finished report or model.
-Before publication, fill in the team's GitHub/Hub destinations, actual contributions,
-licensing decision and measured results. The supplied course guidelines specify
-December 14, 2026 at 11:59 PM; use a 5–8 minute video to satisfy the tighter video
-limit where the document gives both 5–10 and 5–8 minutes.
+Use the pinned runtime above. After evaluating all three settings, run `python -m scripts.audit_submission --runs outputs/gpu --out outputs/checks` from the root to recount decisions and verify the dataset, model hashes and F1. For an evidence-only report build with original timings, the committed JSON logs are sufficient. Use Windows with Arial installed. Set NLP_REPORT_HUB to the team's grading URL if using a separate release. The Hub archive requires read access.
