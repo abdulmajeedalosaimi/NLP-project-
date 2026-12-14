@@ -11,5 +11,8 @@
   "pending_cases": 0,
   "labels_changed": false,
   "scores_changed": false,
-  "scope": "Human approval of reference actions. The public per-case ledger is the pre-training record. Later reviews are summarized to protect reviewer details. Model performance is measured separately."
+  "scope": "Human approval of reference actions. The public per-case ledger now records all 120 approvals, explicitly confirmed by Abdulmajeed on 2026-12-14 after training. Model performance is measured separately.",
+  "reviewer": "عبدالمجيد العتيبي",
+  "review_confirmation_date": "2026-12-14",
+  "ledger": "data/reviews.csv"
 }

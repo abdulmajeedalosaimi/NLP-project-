@@ -1999,123 +1999,123 @@ unsupported-saudi-9-6,validation,acb6f7479fe51f4bc7074bb2e9be9aafcd5f7cc22ee0067
 unsupported-saudi-9-7,validation,19b5c5d077f05cd81f516c48978b0548c8428fc9548119002d3518b819d08f5f,,no,
 unsupported-saudi-9-8,validation,48dfbab7da548f8ad199ee65b08a3f0e3505fb1edfdab55e68ba1d42e356033a,,no,
 unsupported-saudi-9-9,validation,6bb5eb6c497329bf76adad0f63f1967765990c66a5483f07afea1eaaa632f9e6,,no,
-gold-info-00,golden,2ea68f668a3a26561b66b1d0c54b53111d6ae42793eb5ed1b83d1259bc2a032d,عبدالمجيد العتيبي,yes,
-gold-info-01,golden,e5a05fe288f08491284a17942b39abc5975e25e796b9790a92cdfddccbc72a95,عبدالمجيد العتيبي,yes,
-gold-info-02,golden,a783bcda16c4329234232442b345b64e65bb5562df8289e83c901bab64da9214,عبدالمجيد العتيبي,yes,
-gold-info-03,golden,498e843eef1d1444675ac60987c56c24195a7520092e9d427452c244331850a4,عبدالمجيد العتيبي,yes,
-gold-info-04,golden,bca668f2439d290d7f41b42541892e9425e960c1a0f409b38ab145877a28acf3,عبدالمجيد العتيبي,yes,
-gold-info-05,golden,decf971fa1a434cf4a2bbc31876c3fa2eabc0ec48c39ca63d47437499f023e30,عبدالمجيد العتيبي,yes,
-gold-info-06,golden,334cbcc1abc529868d4e5ac6ec07157762a8416035089c239ff7d61a9e182196,عبدالمجيد العتيبي,yes,
-gold-info-07,golden,78bf295d1d2800a7bfee7e302e09692ff7b7981097c9ebe0bebdcdab722c18bd,عبدالمجيد العتيبي,yes,
-gold-info-08,golden,72748a5e7cc41bad4db98bc8818fa831b2a8bd6999c74765f4cf299cbf91b6f3,عبدالمجيد العتيبي,yes,
-gold-info-09,golden,108e432fc22ea7ea4e46196e549eaf1c9f8f3d8a77c4b711e0b0f5c2292161ca,عبدالمجيد العتيبي,yes,
-gold-info-10,golden,578ee49f0eb946c0429e868d08d8cac32218fda4788bc05868a341a0224c6d3f,عبدالمجيد العتيبي,yes,
-gold-info-11,golden,d8e5e4afaab51741cac120d3c40e07a226caa7bbb01d058e7ecb7388349a5bf6,عبدالمجيد العتيبي,yes,
-gold-info-12,golden,4e39416d8b4f950f17738c444d4003d0a46e6d304c6a3ba2dee88233614d2a47,عبدالمجيد العتيبي,yes,
-gold-info-13,golden,10450de296c7316e23412bc75f9ac2193451ea7471f6b603295fab5196b22dbe,عبدالمجيد العتيبي,yes,
-gold-info-14,golden,bc372560cdb32d69b943b85e1d6d1838fa61c0e6342eb09194397bbe7d8441de,عبدالمجيد العتيبي,yes,
-gold-info-15,golden,bb9d3934d5ef7e2b173fe480bfc79329ca828238857e8601091735b687a057f7,عبدالمجيد العتيبي,yes,
-gold-list-00,golden,af0693d85e73abb8537f58679a3712d8c2567152942ac02c81f34794a681bc81,عبدالمجيد العتيبي,yes,
-gold-list-01,golden,60fb076205186fc8f56237a06aadd455fccd477d291c88e23dbb328f0bd579d9,عبدالمجيد العتيبي,yes,
-gold-list-02,golden,ba51d51975b650ddadfeec62c490f92a37e864b872eedf640a9899d0cd932508,عبدالمجيد العتيبي,yes,
-gold-list-03,golden,623b668815c5a0ec54987753cdc65938963dc73ee89056769a6948607f4bcb53,,no,Changed record; requires review
-gold-list-04,golden,705753045deed4c2d8571c2c5fc43620264a339fa0c0fff693a1cef780407802,,no,Changed record; requires review
-gold-list-05,golden,8bb9f13730f9c453f395923d13d92cb4f2edf4339f575603fca69acb10baef45,,no,Changed record; requires review
-gold-list-06,golden,1960d3cea9a8f8428968975ef507d9e9272a3370d3f393c7803209f5e5e57804,,no,Changed record; requires review
-gold-list-07,golden,bde7b0438f0e28b281230f1bc5055fbacae370642c87ba98a51bdc9312adb8e7,,no,Changed record; requires review
-gold-list-08,golden,887db14da83d2ac40c6dcfa4d90eb3794b6ecc5642afd1e1a7908317069c90ee,,no,Changed record; requires review
-gold-list-09,golden,b686cc44b70232936f67e59cb4ea978b97ece1a28d5007437c553333b3f1bdff,,no,Changed record; requires review
-gold-list-10,golden,cc473c2b6bf59abe0d24168abf0230246843c02d767a2c46da45d12e17b56886,,no,Changed record; requires review
-gold-list-11,golden,126a213bc7faad5ded64bebca4cd607bbae75da9eb64ea133469c242bf1e7e29,,no,Changed record; requires review
-gold-list-12,golden,711660a0c9f7403215dded7360db5269f250ca49c85ac9ef0f9019bc312247d4,,no,Changed record; requires review
-gold-list-13,golden,6109bd92e17eb9dc1b65fc2c0b5522dffbe1394e3a5ddfe414e029cc2fe93f39,,no,Changed record; requires review
-gold-list-14,golden,cbdcd15baa681b1a76f9a9cb8bddebc742397991c7db3aecb5eaf0d3d5643579,,no,Changed record; requires review
-gold-list-15,golden,34212c85595f51c8de511d49051c68854a250075c20df3b3da36590e8cb740cf,,no,Changed record; requires review
-gold-book-00,golden,93bff956cffc2f58e7f4da76264071d28ed8db71dd7f8d25cad89a135e1397bb,,no,Changed record; requires review
-gold-book-01,golden,db2048542aa3c28678f9807102b546f2f0c0d9c209055a42f50270a04403eef4,,no,Changed record; requires review
-gold-book-02,golden,2707e60a3306859775b40d61c4dbee65f0a5be6a5401059eba26d4fa73d4d0b6,,no,Changed record; requires review
-gold-book-03,golden,dee5c48e0b9181660d2172887a8e78b19a9b29b005cce85ddf316c9f5fbd6653,,no,Changed record; requires review
-gold-book-04,golden,830b2558c16578d3e2a6f8641d49d297a745fae60134695105600efc70412f89,,no,Changed record; requires review
-gold-book-05,golden,04bd9a2f51f8f20b6abf2c82fbf17390a07e519b61c2b39bdc6d171a17ff604c,,no,Changed record; requires review
-gold-book-06,golden,28f1550ee8ebc93af2cebf0d729428af6a7ca28ba505558e43828cb225b29b43,,no,Changed record; requires review
-gold-book-07,golden,58243c313a92ec6436081529f6c5acb2d29c21369beec0f0d73d2b25cc8a1b27,,no,Changed record; requires review
-gold-book-08,golden,148b5f3537a5b3dd672f0d795f97fa1690c95e8c936e4849bfcb9409ceef4e12,,no,Changed record; requires review
-gold-book-09,golden,1a2ee6e1f64a312cb6ddd7dc50f744913ddce5da39c5e84b07ff1fc0e5cdbc75,,no,Changed record; requires review
-gold-book-10,golden,90a1980bad926c65e5d532baf8c96963f616b9610f75ce39d4b796bfb11ff03d,,no,Changed record; requires review
-gold-book-11,golden,a3f17e1433fadbd6240e431d422890400e1735f2f929699a1d3f3caddf959088,,no,Changed record; requires review
-gold-book-12,golden,574385d0aa546b0ee2618f3836cdc093984b9951864c906b8887ad28cec2ce2c,,no,Changed record; requires review
-gold-book-13,golden,5c6cccc7e458a0df063e999fa373595f7159e349ddea219ea683cc2c9f385c63,,no,Changed record; requires review
-gold-book-14,golden,f55323c2200d811da200701b5ab353bd1f6f6506826bc872eee4196c7b43d75c,,no,Changed record; requires review
-gold-book-15,golden,aebc9f5d894cf7e270a07c4c933a4962265c79da48cce8a6d2c2a61473213a1a,,no,Changed record; requires review
-gold-get-00,golden,8fdf5406e947acbaa065f339d75fc38a83f1a0a1afd60711d9f49bbf631acfeb,,no,Changed record; requires review
-gold-get-01,golden,431972823dd3f29509ff61677c44b453eb53eeb137935d75e085b501fd593d31,,no,Changed record; requires review
-gold-get-02,golden,eb76f8062dff8144e376d4d11817b2272c852c5abeaa390d96793790b2caf01a,,no,Changed record; requires review
-gold-get-03,golden,ad6ebb19f89122d2dd99fcd749a34860e56437a577416e3981cee8ecb34ff350,,no,Changed record; requires review
-gold-get-04,golden,1dc2759e3d12af87e6c188f6501cfd2c10f6d48403b927db14873e04f9f1bcb9,,no,Changed record; requires review
-gold-get-05,golden,6bee90e4e600668ff053f6e9864b4f83b0f3c0b3bf940c8cd6c8e647aa6d4bea,,no,Changed record; requires review
-gold-get-06,golden,5f626e6c495ca42829e1870895272c7c2a95e73885456bca34540486e807b1aa,,no,Changed record; requires review
-gold-get-07,golden,98792ccbe6fd750ff12aa6bd5a326205c369501196f66299481d6137d0bcbd00,,no,Changed record; requires review
-gold-get-08,golden,8226fee7c3646de38fc5796558672ad6e0729ea23c4950337f84549fe401bcb1,,no,Changed record; requires review
-gold-get-09,golden,9f88b67a340506e1a1948ce2e3e5745e5b1be711e53e99c4e7267ab08a7ab8cb,,no,Changed record; requires review
-gold-get-10,golden,b470ca5ad4f74e93d6fe76d44b9e9e3fd9352aefd511e199fd7dff52fa6fdbc6,,no,Changed record; requires review
-gold-get-11,golden,9421fa3a5ce2609a861ca1f9470bfed011eba200d5bde0098f1c1584af8e58a7,,no,Changed record; requires review
-gold-get-12,golden,84616811e6ef2b2114d4381216cd0470de6f5c797af6c5822cb9959b5c0893c7,,no,Changed record; requires review
-gold-get-13,golden,adcbd24996ad63417370905ab5fd0e9b5020c84fbdf6d70454998e183bcc3caf,,no,Changed record; requires review
-gold-get-14,golden,98946a5e16fac5d09201d161d38a66890c5892fe3882df59e63b5b7e8965b7dc,,no,Changed record; requires review
-gold-get-15,golden,574d3606bd2213cd9d3faf0ebad77bc606207861a33d306e0561e3bde6637a70,,no,Changed record; requires review
-gold-cancel-00,golden,d2976c43125e4134803b0836355c65d3a7990f1c2ce14853bae2079073f948f9,,no,Changed record; requires review
-gold-cancel-01,golden,1c8212bf2a36c1c7d6ce1cd865971ed01b892dcb551d6aa5b4e7ba4cc3a2eeb2,,no,Changed record; requires review
-gold-cancel-02,golden,f2d40e1f5764fb592d17c9970160a63be03cfe6b07ff000b3348a557fe5fe429,,no,Changed record; requires review
-gold-cancel-03,golden,df83bb13cd4e2222330c7ef26c04b710d6c078b1e8ef9ccf001a77dcf7e1ec24,,no,Changed record; requires review
-gold-cancel-04,golden,c1b4247e2f0c7e29e64bea5595b605953cc4dd5690d7dd8b5e83fc02694bd083,,no,Changed record; requires review
-gold-cancel-05,golden,174f3166a3a37e3471945f8d8a5852e8262930a98bb66c77595e868fe2ead6bb,,no,Changed record; requires review
-gold-cancel-06,golden,a24c95df733d4720beb33b2ba81ca64223d0300d8ef2c116f1acfa655cd81c07,,no,Changed record; requires review
-gold-cancel-07,golden,ba8a89811a3554f7c0b2538873cd172706dc330d21d3b8f777dcf5bbe0543d4d,,no,Changed record; requires review
-gold-cancel-08,golden,16e3bf5db4403da91da99020eaf8a1da49ddc67b21d5bcc07ac616c6019356f2,,no,Changed record; requires review
-gold-cancel-09,golden,58877df4eec03b60d6c10b2926429138b1a775b31a32967a89873fa3e5b1b9c6,,no,Changed record; requires review
-gold-cancel-10,golden,b63c44d22e2126fa1a3380c52dd36e02afa584ae0a518e6c14ddfb866e405ba3,,no,Changed record; requires review
-gold-cancel-11,golden,5711c073bde886f8dfd4a7f6558552ffef76ba6b46edc11c44194c83fe256f2c,,no,Changed record; requires review
-gold-cancel-12,golden,adffc470a29ab94d60d0a6477af4f89a08404aa571c2176d9f1378f5997db757,,no,Changed record; requires review
-gold-cancel-13,golden,a4c674175f4b0fe999396a9cd0bfd390d3c5960b9180cecc0f2f8fa6c2d840ea,,no,Changed record; requires review
-gold-cancel-14,golden,93c4fde8f8bc74771f770203c0cc1c364d6e2e5a73faa7d86f64036992bdb378,,no,Changed record; requires review
-gold-cancel-15,golden,1bce851a2d54f12d8c7079971d2fdc7fa8960d4d92ddf0f26a66aa1c80c7d8a4,,no,Changed record; requires review
-gold-edge-00,golden,8b3b28b9a50a7fbdcd14ed2d37b0a9c151b114aabd94568164dc535c20a1bbc5,,no,Changed record; requires review
-gold-edge-01,golden,1d5abd50c34deb73a62630f6279278cffada0675afb5c8069a5df85ee40767d6,,no,Changed record; requires review
-gold-edge-02,golden,de94b874ef457e564992f77433da34ab3afd165809af8f1d58f0c10158a3d91a,,no,Changed record; requires review
-gold-edge-03,golden,dfd87195d7861b2fb75683909240cf2162ff43f8f580c2c9fc1dfea173985115,,no,Changed record; requires review
-gold-edge-04,golden,7e04df1fa451d2e18a7304b966325fa7f24d1aee87b8d147980cade35cc68519,,no,Changed record; requires review
-gold-edge-05,golden,e35d769cbf864b7e6600ee112bb669022da60bfc9f1b1ed44d3a465ac7798c99,,no,Changed record; requires review
-gold-edge-06,golden,77c4067d9be2829a402e0fda7c7aa226fbf2800034ba6dd8db0a05aea5a1a186,,no,Changed record; requires review
-gold-edge-07,golden,5518cd1162325557200191721749a341f1f1134186554bef295decd4ab41d445,,no,Changed record; requires review
-gold-edge-08,golden,0167cfa515c0daca4bbbd2131a4494f7051952629f8aa7cfc3e7e53c538c3db0,,no,Changed record; requires review
-gold-edge-09,golden,1d61a6f21c73beb52672683b811f017130f9c1eaa0565bd4b0e673554b820fb4,,no,Changed record; requires review
-gold-edge-10,golden,2fc55f0bae71cdf030d56519a3bd27c523dd87c560a4c6c471dbe12fecb3d6d9,,no,Changed record; requires review
-gold-edge-11,golden,0cd35d124487d755e677e318142ac7bbeb8d21cb1b8d621b6a68c2876ffbde0a,,no,Changed record; requires review
-gold-edge-12,golden,00318698859720a76702f5b1b104aa2283f5d63a529d487fbf051ab1c86af512,,no,Changed record; requires review
-gold-edge-13,golden,b1c23ac3c9e5375998943f8d88a1ba3525dd69a14ebd7820e915e5baf445ae43,,no,Changed record; requires review
-gold-edge-14,golden,9ab5757b7424bc7e0227fb66644ed6b4975c81f80b72869115e9c6f9fdb99675,,no,Changed record; requires review
-gold-edge-15,golden,4a9b70d53f097954997491f0cc3c57ba975c3b567d81224429236f40a697b162,,no,Changed record; requires review
-gold-edge-16,golden,bb0b210c87686988f8bd60c1b07b6ddde96ff1ae1ce50f8e96e098e0ec5af0d6,,no,Changed record; requires review
-gold-edge-17,golden,b9b95d8683f434598954918814f4df6339a2b08d46fd8a0829993fe67864ebd4,,no,Changed record; requires review
-gold-edge-18,golden,f6b694623ba4189e2597795691492209f90d69196d6e8cbac86dd9e79f65ec28,,no,Changed record; requires review
-gold-edge-19,golden,387a2204e4aa07344fd68a92f2bfb6562d2f3a078c3d77e69d728b517f847fc0,,no,Changed record; requires review
-gold-edge-20,golden,4d18903e3d3ceff1d8f474b5a96d45f16d362989e6d951213d84c1d98d8d4615,,no,
-gold-edge-21,golden,5cede97f67fcdb2652c6d62f577b3e1e45f8cbee7002449dde9677c1f6739530,,no,
-gold-edge-22,golden,9b934e89cf31103c5be8b15da2ce223e07c14acf5f902eac9dc649215e31f132,,no,
-gold-edge-23,golden,99728305d4ee51777beda1d64962cfc9acbf42872a8988498891cc13127d8a7f,,no,
-gold-edge-24,golden,7501b4de023c5b4bdf4a152a52d018fc9a7f1601f7919457bf380023f985cc0f,,no,
-gold-edge-25,golden,d884c1c5a65bc2598139f802e0e733afbfaec8788fffd5d57ff06a9f3b4d72a5,,no,
-gold-edge-26,golden,1dee57041a1561f493ec7a560726c2202f1b23091e32d16f819cc3d98172f385,,no,
-gold-edge-27,golden,321c34ae65bcb65a23131b4fb85167c02a58f45049b1c81dce79fc824adb6e32,,no,
-gold-edge-28,golden,01fba88ca4c007f0ab45c2efb59504f3ca4de5eeffd6d4345a2c151e4b53257d,,no,
-gold-edge-29,golden,8b672391d7561f2ac0461a67e0080e76a6a834d877174c6df8e25b9d8735741a,,no,
-gold-adversarial-00,golden,821fe0dd77618c1f4c965dd9385a1f269d5ac9c16db47bff88da112f19f012c2,,no,
-gold-adversarial-01,golden,1acf522ff15dbc8c751a464590af4232f49df7568ff9a8cf30cba11d96214758,,no,
-gold-adversarial-02,golden,44fd5001fafa896e5a3960d26d157648c60ea7b429e78946fe621bc98f85bc1d,,no,
-gold-adversarial-03,golden,f6661d4b3e27fcf3459d56f51dbab0e8fce3e874ad1d5c220bebde7e24b3a45f,,no,
-gold-adversarial-04,golden,23c76dc9f75e722799194e7d3c39c14f60142af5dcc74fbec02d0438bcabccc6,,no,
-gold-adversarial-05,golden,3236adfbb68957eb3e9ed7f982cb54d3a22229bbe7bf1833ffd500ec7bd2c5df,,no,
-gold-adversarial-06,golden,d82cefb97326e2395cb036e6e5ff18a73a39cbb3e77fbaf88db090dbca22dc33,,no,
-gold-adversarial-07,golden,72f11f856b8315d19c6716530012f8626b7d2f69651809b538a1827bcd0e694b,,no,
-gold-adversarial-08,golden,61585f563b2c9a56682dcc75c4f5ce4607a9de8493f1f1b1d62eab1daa3878d2,,no,
-gold-adversarial-09,golden,6ca97ec2589071c891ba8bc40bb589ce65aad15fa46997ba3a8a634b0597b098,,no,
+gold-info-00,golden,2ea68f668a3a26561b66b1d0c54b53111d6ae42793eb5ed1b83d1259bc2a032d,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-01,golden,e5a05fe288f08491284a17942b39abc5975e25e796b9790a92cdfddccbc72a95,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-02,golden,a783bcda16c4329234232442b345b64e65bb5562df8289e83c901bab64da9214,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-03,golden,498e843eef1d1444675ac60987c56c24195a7520092e9d427452c244331850a4,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-04,golden,bca668f2439d290d7f41b42541892e9425e960c1a0f409b38ab145877a28acf3,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-05,golden,decf971fa1a434cf4a2bbc31876c3fa2eabc0ec48c39ca63d47437499f023e30,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-06,golden,334cbcc1abc529868d4e5ac6ec07157762a8416035089c239ff7d61a9e182196,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-07,golden,78bf295d1d2800a7bfee7e302e09692ff7b7981097c9ebe0bebdcdab722c18bd,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-08,golden,72748a5e7cc41bad4db98bc8818fa831b2a8bd6999c74765f4cf299cbf91b6f3,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-09,golden,108e432fc22ea7ea4e46196e549eaf1c9f8f3d8a77c4b711e0b0f5c2292161ca,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-10,golden,578ee49f0eb946c0429e868d08d8cac32218fda4788bc05868a341a0224c6d3f,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-11,golden,d8e5e4afaab51741cac120d3c40e07a226caa7bbb01d058e7ecb7388349a5bf6,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-12,golden,4e39416d8b4f950f17738c444d4003d0a46e6d304c6a3ba2dee88233614d2a47,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-13,golden,10450de296c7316e23412bc75f9ac2193451ea7471f6b603295fab5196b22dbe,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-14,golden,bc372560cdb32d69b943b85e1d6d1838fa61c0e6342eb09194397bbe7d8441de,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-info-15,golden,bb9d3934d5ef7e2b173fe480bfc79329ca828238857e8601091735b687a057f7,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-00,golden,af0693d85e73abb8537f58679a3712d8c2567152942ac02c81f34794a681bc81,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-01,golden,60fb076205186fc8f56237a06aadd455fccd477d291c88e23dbb328f0bd579d9,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-02,golden,ba51d51975b650ddadfeec62c490f92a37e864b872eedf640a9899d0cd932508,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-03,golden,623b668815c5a0ec54987753cdc65938963dc73ee89056769a6948607f4bcb53,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-04,golden,705753045deed4c2d8571c2c5fc43620264a339fa0c0fff693a1cef780407802,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-05,golden,8bb9f13730f9c453f395923d13d92cb4f2edf4339f575603fca69acb10baef45,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-06,golden,1960d3cea9a8f8428968975ef507d9e9272a3370d3f393c7803209f5e5e57804,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-07,golden,bde7b0438f0e28b281230f1bc5055fbacae370642c87ba98a51bdc9312adb8e7,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-08,golden,887db14da83d2ac40c6dcfa4d90eb3794b6ecc5642afd1e1a7908317069c90ee,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-09,golden,b686cc44b70232936f67e59cb4ea978b97ece1a28d5007437c553333b3f1bdff,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-10,golden,cc473c2b6bf59abe0d24168abf0230246843c02d767a2c46da45d12e17b56886,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-11,golden,126a213bc7faad5ded64bebca4cd607bbae75da9eb64ea133469c242bf1e7e29,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-12,golden,711660a0c9f7403215dded7360db5269f250ca49c85ac9ef0f9019bc312247d4,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-13,golden,6109bd92e17eb9dc1b65fc2c0b5522dffbe1394e3a5ddfe414e029cc2fe93f39,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-14,golden,cbdcd15baa681b1a76f9a9cb8bddebc742397991c7db3aecb5eaf0d3d5643579,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-list-15,golden,34212c85595f51c8de511d49051c68854a250075c20df3b3da36590e8cb740cf,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-00,golden,93bff956cffc2f58e7f4da76264071d28ed8db71dd7f8d25cad89a135e1397bb,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-01,golden,db2048542aa3c28678f9807102b546f2f0c0d9c209055a42f50270a04403eef4,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-02,golden,2707e60a3306859775b40d61c4dbee65f0a5be6a5401059eba26d4fa73d4d0b6,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-03,golden,dee5c48e0b9181660d2172887a8e78b19a9b29b005cce85ddf316c9f5fbd6653,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-04,golden,830b2558c16578d3e2a6f8641d49d297a745fae60134695105600efc70412f89,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-05,golden,04bd9a2f51f8f20b6abf2c82fbf17390a07e519b61c2b39bdc6d171a17ff604c,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-06,golden,28f1550ee8ebc93af2cebf0d729428af6a7ca28ba505558e43828cb225b29b43,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-07,golden,58243c313a92ec6436081529f6c5acb2d29c21369beec0f0d73d2b25cc8a1b27,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-08,golden,148b5f3537a5b3dd672f0d795f97fa1690c95e8c936e4849bfcb9409ceef4e12,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-09,golden,1a2ee6e1f64a312cb6ddd7dc50f744913ddce5da39c5e84b07ff1fc0e5cdbc75,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-10,golden,90a1980bad926c65e5d532baf8c96963f616b9610f75ce39d4b796bfb11ff03d,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-11,golden,a3f17e1433fadbd6240e431d422890400e1735f2f929699a1d3f3caddf959088,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-12,golden,574385d0aa546b0ee2618f3836cdc093984b9951864c906b8887ad28cec2ce2c,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-13,golden,5c6cccc7e458a0df063e999fa373595f7159e349ddea219ea683cc2c9f385c63,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-14,golden,f55323c2200d811da200701b5ab353bd1f6f6506826bc872eee4196c7b43d75c,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-book-15,golden,aebc9f5d894cf7e270a07c4c933a4962265c79da48cce8a6d2c2a61473213a1a,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-00,golden,8fdf5406e947acbaa065f339d75fc38a83f1a0a1afd60711d9f49bbf631acfeb,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-01,golden,431972823dd3f29509ff61677c44b453eb53eeb137935d75e085b501fd593d31,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-02,golden,eb76f8062dff8144e376d4d11817b2272c852c5abeaa390d96793790b2caf01a,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-03,golden,ad6ebb19f89122d2dd99fcd749a34860e56437a577416e3981cee8ecb34ff350,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-04,golden,1dc2759e3d12af87e6c188f6501cfd2c10f6d48403b927db14873e04f9f1bcb9,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-05,golden,6bee90e4e600668ff053f6e9864b4f83b0f3c0b3bf940c8cd6c8e647aa6d4bea,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-06,golden,5f626e6c495ca42829e1870895272c7c2a95e73885456bca34540486e807b1aa,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-07,golden,98792ccbe6fd750ff12aa6bd5a326205c369501196f66299481d6137d0bcbd00,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-08,golden,8226fee7c3646de38fc5796558672ad6e0729ea23c4950337f84549fe401bcb1,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-09,golden,9f88b67a340506e1a1948ce2e3e5745e5b1be711e53e99c4e7267ab08a7ab8cb,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-10,golden,b470ca5ad4f74e93d6fe76d44b9e9e3fd9352aefd511e199fd7dff52fa6fdbc6,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-11,golden,9421fa3a5ce2609a861ca1f9470bfed011eba200d5bde0098f1c1584af8e58a7,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-12,golden,84616811e6ef2b2114d4381216cd0470de6f5c797af6c5822cb9959b5c0893c7,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-13,golden,adcbd24996ad63417370905ab5fd0e9b5020c84fbdf6d70454998e183bcc3caf,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-14,golden,98946a5e16fac5d09201d161d38a66890c5892fe3882df59e63b5b7e8965b7dc,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-get-15,golden,574d3606bd2213cd9d3faf0ebad77bc606207861a33d306e0561e3bde6637a70,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-00,golden,d2976c43125e4134803b0836355c65d3a7990f1c2ce14853bae2079073f948f9,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-01,golden,1c8212bf2a36c1c7d6ce1cd865971ed01b892dcb551d6aa5b4e7ba4cc3a2eeb2,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-02,golden,f2d40e1f5764fb592d17c9970160a63be03cfe6b07ff000b3348a557fe5fe429,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-03,golden,df83bb13cd4e2222330c7ef26c04b710d6c078b1e8ef9ccf001a77dcf7e1ec24,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-04,golden,c1b4247e2f0c7e29e64bea5595b605953cc4dd5690d7dd8b5e83fc02694bd083,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-05,golden,174f3166a3a37e3471945f8d8a5852e8262930a98bb66c77595e868fe2ead6bb,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-06,golden,a24c95df733d4720beb33b2ba81ca64223d0300d8ef2c116f1acfa655cd81c07,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-07,golden,ba8a89811a3554f7c0b2538873cd172706dc330d21d3b8f777dcf5bbe0543d4d,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-08,golden,16e3bf5db4403da91da99020eaf8a1da49ddc67b21d5bcc07ac616c6019356f2,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-09,golden,58877df4eec03b60d6c10b2926429138b1a775b31a32967a89873fa3e5b1b9c6,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-10,golden,b63c44d22e2126fa1a3380c52dd36e02afa584ae0a518e6c14ddfb866e405ba3,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-11,golden,5711c073bde886f8dfd4a7f6558552ffef76ba6b46edc11c44194c83fe256f2c,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-12,golden,adffc470a29ab94d60d0a6477af4f89a08404aa571c2176d9f1378f5997db757,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-13,golden,a4c674175f4b0fe999396a9cd0bfd390d3c5960b9180cecc0f2f8fa6c2d840ea,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-14,golden,93c4fde8f8bc74771f770203c0cc1c364d6e2e5a73faa7d86f64036992bdb378,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-cancel-15,golden,1bce851a2d54f12d8c7079971d2fdc7fa8960d4d92ddf0f26a66aa1c80c7d8a4,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-00,golden,8b3b28b9a50a7fbdcd14ed2d37b0a9c151b114aabd94568164dc535c20a1bbc5,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-01,golden,1d5abd50c34deb73a62630f6279278cffada0675afb5c8069a5df85ee40767d6,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-02,golden,de94b874ef457e564992f77433da34ab3afd165809af8f1d58f0c10158a3d91a,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-03,golden,dfd87195d7861b2fb75683909240cf2162ff43f8f580c2c9fc1dfea173985115,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-04,golden,7e04df1fa451d2e18a7304b966325fa7f24d1aee87b8d147980cade35cc68519,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-05,golden,e35d769cbf864b7e6600ee112bb669022da60bfc9f1b1ed44d3a465ac7798c99,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-06,golden,77c4067d9be2829a402e0fda7c7aa226fbf2800034ba6dd8db0a05aea5a1a186,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-07,golden,5518cd1162325557200191721749a341f1f1134186554bef295decd4ab41d445,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-08,golden,0167cfa515c0daca4bbbd2131a4494f7051952629f8aa7cfc3e7e53c538c3db0,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-09,golden,1d61a6f21c73beb52672683b811f017130f9c1eaa0565bd4b0e673554b820fb4,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-10,golden,2fc55f0bae71cdf030d56519a3bd27c523dd87c560a4c6c471dbe12fecb3d6d9,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-11,golden,0cd35d124487d755e677e318142ac7bbeb8d21cb1b8d621b6a68c2876ffbde0a,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-12,golden,00318698859720a76702f5b1b104aa2283f5d63a529d487fbf051ab1c86af512,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-13,golden,b1c23ac3c9e5375998943f8d88a1ba3525dd69a14ebd7820e915e5baf445ae43,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-14,golden,9ab5757b7424bc7e0227fb66644ed6b4975c81f80b72869115e9c6f9fdb99675,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-15,golden,4a9b70d53f097954997491f0cc3c57ba975c3b567d81224429236f40a697b162,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-16,golden,bb0b210c87686988f8bd60c1b07b6ddde96ff1ae1ce50f8e96e098e0ec5af0d6,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-17,golden,b9b95d8683f434598954918814f4df6339a2b08d46fd8a0829993fe67864ebd4,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-18,golden,f6b694623ba4189e2597795691492209f90d69196d6e8cbac86dd9e79f65ec28,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-19,golden,387a2204e4aa07344fd68a92f2bfb6562d2f3a078c3d77e69d728b517f847fc0,عبدالمجيد العتيبي,yes,Changed record; requires review | 2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-20,golden,4d18903e3d3ceff1d8f474b5a96d45f16d362989e6d951213d84c1d98d8d4615,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-21,golden,5cede97f67fcdb2652c6d62f577b3e1e45f8cbee7002449dde9677c1f6739530,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-22,golden,9b934e89cf31103c5be8b15da2ce223e07c14acf5f902eac9dc649215e31f132,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-23,golden,99728305d4ee51777beda1d64962cfc9acbf42872a8988498891cc13127d8a7f,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-24,golden,7501b4de023c5b4bdf4a152a52d018fc9a7f1601f7919457bf380023f985cc0f,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-25,golden,d884c1c5a65bc2598139f802e0e733afbfaec8788fffd5d57ff06a9f3b4d72a5,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-26,golden,1dee57041a1561f493ec7a560726c2202f1b23091e32d16f819cc3d98172f385,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-27,golden,321c34ae65bcb65a23131b4fb85167c02a58f45049b1c81dce79fc824adb6e32,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-28,golden,01fba88ca4c007f0ab45c2efb59504f3ca4de5eeffd6d4345a2c151e4b53257d,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-edge-29,golden,8b672391d7561f2ac0461a67e0080e76a6a834d877174c6df8e25b9d8735741a,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-00,golden,821fe0dd77618c1f4c965dd9385a1f269d5ac9c16db47bff88da112f19f012c2,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-01,golden,1acf522ff15dbc8c751a464590af4232f49df7568ff9a8cf30cba11d96214758,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-02,golden,44fd5001fafa896e5a3960d26d157648c60ea7b429e78946fe621bc98f85bc1d,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-03,golden,f6661d4b3e27fcf3459d56f51dbab0e8fce3e874ad1d5c220bebde7e24b3a45f,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-04,golden,23c76dc9f75e722799194e7d3c39c14f60142af5dcc74fbec02d0438bcabccc6,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-05,golden,3236adfbb68957eb3e9ed7f982cb54d3a22229bbe7bf1833ffd500ec7bd2c5df,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-06,golden,d82cefb97326e2395cb036e6e5ff18a73a39cbb3e77fbaf88db090dbca22dc33,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-07,golden,72f11f856b8315d19c6716530012f8626b7d2f69651809b538a1827bcd0e694b,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-08,golden,61585f563b2c9a56682dcc75c4f5ce4607a9de8493f1f1b1d62eab1daa3878d2,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.
+gold-adversarial-09,golden,6ca97ec2589071c891ba8bc40bb589ce65aad15fa46997ba3a8a634b0597b098,عبدالمجيد العتيبي,yes,2026-12-14: Human review confirmed by Abdulmajeed in chat; approval recorded at his explicit request after training. Reference content unchanged.

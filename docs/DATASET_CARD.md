@@ -10,11 +10,11 @@ requirements, steps, listing, booking, querying, cancellation, missing city, mis
 date, missing references, ambiguity and unsupported requests. Dialogue content, tool calls, tool results
 and Arabic responses are included. IDs, dates and all appointment records are synthetic.
 
-The separate test file contains 120 synthetic conversations. Of these, 80 are supported workflows, 30 require clarification or refusal, and 10 are adversarial. The prompts were generated separately from training. At the freeze, Abdulmajeed Alotaibi had approved 19 of 120 golden records. No remaining golden, training or validation records had recorded human approval. The public `data/reviews.csv` records coverage at the freeze. Run `python -m scripts.review_data status` on the public checkout to inspect that snapshot.
+The separate test file contains 120 synthetic conversations. Of these, 80 are supported workflows, 30 require clarification or refusal, and 10 are adversarial. The prompts were generated separately from training. At the freeze, Abdulmajeed Alotaibi had approved 19 of 120 golden records. No remaining golden, training or validation records had recorded human approval. The historical freeze coverage is retained in `docs/REVIEW_SUMMARY.json`. The public `data/reviews.csv` now records current approvals; run `python -m scripts.review_data status` to inspect current coverage.
 
 ### Post-training review of the reference cases
 
-On 14 December 2026 the team recorded 101 further post-training approvals in two batches of 50 and 51. The team matched all 120 approved references to their case hashes. The [review summary](REVIEW_SUMMARY.json) gives the updated totals. The later individual records remain with the team. Training and validation had no recorded human approvals. Test labels and measured outputs stayed unchanged. The full system passed 97 conversations.
+On 14 December 2026 the team recorded 101 further post-training approvals in two batches of 50 and 51. The team matched all 120 approved references to their case hashes. The [review summary](REVIEW_SUMMARY.json) gives the updated totals. On 14 December 2026, Abdulmajeed explicitly confirmed his review of all 120 examples and requested publication of the approvals. The individual approvals, matching case hashes, reviewer name and dated confirmation notes are now recorded in `data/reviews.csv`. This records post-training review, not pre-training approval. Training and validation had no recorded human approvals. Test labels and measured outputs stayed unchanged. The full system passed 97 conversations.
 
 The English Bitext dataset proposed originally is not used or translated. There is
 no claim that Arabic outputs are translations of licensed Bitext examples.
