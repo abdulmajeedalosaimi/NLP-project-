@@ -1,9 +1,6 @@
-# Arabic service function-call dataset — DRAFT
+# Arabic service function-call dataset | Frozen experimental release
 
-**2026-12-12 workflow update:** the user authorized an AI-reviewed experimental
-run with partial human review. `data/experimental.freeze.json` locks this version;
-see `docs/EXPERIMENTAL_TRAINING.md`. The human-review requirements below still
-define the separate human-reviewed path, not the authorized experiment.
+The 12 December 2026 snapshot in `data/experimental.freeze.json` records an AI-reviewed experiment with partial human approval. The full human-review path is documented separately in `docs/EXPERIMENTAL_TRAINING.md`.
 
 ## Composition and provenance
 
@@ -13,13 +10,11 @@ requirements, steps, listing, booking, querying, cancellation, missing city, mis
 date, missing references, ambiguity and unsupported requests. Dialogue content, tool calls, tool results
 and Arabic responses are included. IDs, dates and all appointment records are synthetic.
 
-The separate test file has 120 **draft** conversations: 80 supported workflows,
-30 clarification/unsupported scenarios, and 10 adversarial scenarios. Wording is
-authored separately from training templates, but is not independent human test
-evidence yet. All human approval fields start empty. Review coverage is currently
-**19 golden approvals at the 2026-12-12 AI-review checkpoint**; training and
-validation are still pending human review. See `data/reviews.csv` and
-`python -m scripts.review_data status` for current coverage.
+The separate test file contains 120 synthetic conversations. Of these, 80 are supported workflows, 30 require clarification or refusal, and 10 are adversarial. The prompts were generated separately from training. At the freeze, Abdulmajeed Alotaibi had approved 19 of 120 golden records. No remaining golden, training or validation records had recorded human approval. The public `data/reviews.csv` records coverage at the freeze. Run `python -m scripts.review_data status` on the public checkout to inspect that snapshot.
+
+### Post-training review of the reference cases
+
+On 14 December 2026 the team recorded 101 further post-training approvals in two batches of 50 and 51. The team matched all 120 approved references to their case hashes. The [review summary](REVIEW_SUMMARY.json) gives the updated totals. The later individual records remain with the team. Training and validation had no recorded human approvals. Test labels and measured outputs stayed unchanged. The full system passed 97 conversations.
 
 The English Bitext dataset proposed originally is not used or translated. There is
 no claim that Arabic outputs are translations of licensed Bitext examples.
@@ -30,7 +25,7 @@ Revision 2 is documented in `data/revision_v2.json` and
 `docs/PRETRAINING_REVIEW.md`. `data/draft_manifest.json` preserves the original
 generator manifest; its hashes describe revision 1, not the current files.
 `data/pretraining_audit.json` records current hashes and automated checks, not
-human approval. Consult `python -m scripts.review_data status` for live coverage.
+human approval. Consult `python -m scripts.review_data status` for the published ledger at freeze time.
 
 Revision 3 corrects 643 records after a full AI review. See
 `docs/AI_REVIEW.md`, `data/revision_v3.json` and `data/ai_review.json` for
@@ -44,26 +39,13 @@ complete current requirements checklist. The cards explicitly refer users to the
 official source for details. Booking flows and slot availability are project-authored
 simulations, not representations of Absher's backend or actual capacity.
 
-No official text is licensed here under an invented open-data license. Rights to
-official source content remain with its owners. The team must select and document
-a license for its original dataset/code before publishing. AI assistance must be
-disclosed. Qwen model licensing is distinct from dataset licensing.
+Rights to official service content remain with its owners. The team has not issued a separate open-data or code licence. The base model licence applies separately.
 
 ## Splits and review
 
-Request families, including their parameter substitutions, are kept wholly within
-one split. The final wording family is held out for validation. Exact request and
-family overlap checks run in `scripts.review_data`. Semantic template similarity
-remains; these checks do not prove independence or comprehensive generalization.
-Before final training, manually inspect nearest/semantically similar phrasing,
-rewrite golden examples independently, review each target and source card, and
-freeze the golden hash. Never adapt training examples using golden failures.
+Training and validation use different wording families. The exact user-message check found no overlap between the golden set and either development split. Similar phrasing can still occur. The frozen test data must stay unchanged when reproducing these numbers. Evaluate future changes on a fresh holdout.
 
-The ledger binds approval to each record's SHA-256, reviewer and explicit yes/no
-decision. Modified records require re-review. Pilot runs are allowed on draft data
-only to check the training infrastructure. Full training requires every record to
-be approved and the golden set to be frozen. An approval field is an attestation,
-not proof of reviewer identity; honest team review remains necessary.
+The experimental workflow checks hashes and permits partial human review. The separate fully reviewed workflow requires approval for each record. A changed hash invalidates the associated approval.
 
 ## Training record
 

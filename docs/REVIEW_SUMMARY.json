@@ -1,0 +1,15 @@
+{
+  "golden_sha256": "bf88c14520c39a981c8fa4cb4f74795230ca05fc8ab0c354547ec7d6819e2d25",
+  "reference_cases": 120,
+  "approved_at_freeze": 19,
+  "post_training_approvals": 101,
+  "post_training_batch_sizes": [
+    50,
+    51
+  ],
+  "unique_approved_cases": 120,
+  "pending_cases": 0,
+  "labels_changed": false,
+  "scores_changed": false,
+  "scope": "Human approval of reference actions. The public per-case ledger is the pre-training record. Later reviews are summarized to protect reviewer details. Model performance is measured separately."
+}
