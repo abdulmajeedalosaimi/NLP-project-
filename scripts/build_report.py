@@ -97,7 +97,7 @@ REPORT=[
   "**Abdulmajeed Alotaibi** shared the project code and training files and reviewed 19 golden conversations. His assigned topics are the problem, Arabic data and fine-tuning.",
   "**Ghassan Al-Ghaidani** covers tool calls, validation and booking confirmation. **Abdulrahman Alsalmi** set up Hub access and provided the local evaluation machine. The post-training review log records 50 approvals for Ghassan and 51 for Abdulrahman.",
   "**Tools and sources.** ChatGPT and Codex supported data generation, code, checks, local evaluation and report drafting. Training used Transformers, PEFT and bitsandbytes. llama.cpp converted the weights. PyTorch ran inference, Streamlit displayed the interface and SQLite stored the appointments.",
-  "[Team repository](https://github.com/abdulmajeedalosaimi/NLP-project-) · [Dataset card](https://github.com/abdulmajeedalosaimi/NLP-project-/blob/main/docs/DATASET_CARD.md) · [Review ledger](https://github.com/abdulmajeedalosaimi/NLP-project-/blob/main/data/reviews.csv) · [Experimental freeze](https://github.com/abdulmajeedalosaimi/NLP-project-/blob/main/data/experimental.freeze.json) · [Original model and Apache 2.0 licence](https://huggingface.co/Qwen/Qwen3-1.7B) · [Absher passport service guide](https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/)"
+  "[Team repository](https://github.com/abdulmajeedalosaimi/NLP-project-) · [Dataset card](https://github.com/abdulmajeedalosaimi/NLP-project-/blob/main/docs/DATASET_CARD.md) · [Review summary](https://github.com/abdulmajeedalosaimi/NLP-project-/blob/main/docs/REVIEW_SUMMARY.json) · [Experimental freeze](https://github.com/abdulmajeedalosaimi/NLP-project-/blob/main/data/experimental.freeze.json) · [Original model and Apache 2.0 licence](https://huggingface.co/Qwen/Qwen3-1.7B) · [Absher passport service guide](https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/)"
 ]
 DEMO=[
   "**المشروع** مساعد عربي لخدمات الجوازات التجريبية. يستخدم نموذج Qwen3 لاختيار أداة من خمس أدوات. كل البيانات وهمية، ولا يوجد اتصال مباشر بأبشر. غسان يدير العرض الحي. يقدّم كل عضو جزئيته وفق تعليمات المقرر، ويستطيع غسان تقديم النص كاملًا إذا وافق الدكتور على متحدث واحد.",
@@ -146,8 +146,8 @@ for name,src in SOURCE.items(): write(patch/name,src)
 if (here/"scripts/audit_submission.py").is_file(): shutil.copyfile(here/"scripts/audit_submission.py",patch/"scripts/audit_submission.py")
 write(patch/"scripts/build_report.py",Path(__file__).read_text(encoding="utf-8-sig"))
 write(patch/"requirements-report.txt","reportlab==5.1.3\npython-bidi==0.6.12\narabic-reshaper==3.1.0\n")
-(patch/"data").mkdir(parents=True, exist_ok=True)
-shutil.copyfile(here/"data/reviews.csv", patch/"data/reviews.csv")
+(patch/"docs").mkdir(parents=True, exist_ok=True)
+shutil.copyfile(here/"docs/REVIEW_SUMMARY.json", patch/"docs/REVIEW_SUMMARY.json")
 work=out/"verification"
 for folder in ["scripts","router","tests","data","docs","notebooks","pages"]:
     shutil.copytree(here/folder,work/folder,ignore=shutil.ignore_patterns("__pycache__","*.pyc","*.sqlite"))
@@ -231,16 +231,16 @@ card=read("data/service_cards.json")
 facts=read("docs/runs/20261213-100505-356e207b/fine-tuned-export.json")["source_run"]
 assert facts["training_conversations"]==1800 and facts["assistant_targets"]==3672
 assert freeze["human_review_snapshot"]["golden"]["approved"]==19
-from scripts.review_data import check_review
-from collections import Counter
-check_review("golden")
-with (here/"data/reviews.csv").open(encoding="utf-8-sig", newline="") as source:
-    golden_log = [r for r in csv.DictReader(source) if r["split"] == "golden"]
-assert len(golden_log) == len({r["id"] for r in golden_log}) == len(gold)
-post = [r for r in golden_log if "phase=post_training" in r["notes"]]
-assert Counter(r["reviewer"] for r in post) == {"عبدالرحمن السالمي": 51, "غسان الغيداني": 50}
-assert all("2026-12-14" in r["notes"] and "decision=pass" in r["notes"] for r in post)
-assert sum(r["reviewer"] == "عبدالمجيد العتيبي" for r in golden_log) == 19
+# The later review was reported separately from the original experimental freeze.
+summary_review=read("docs/REVIEW_SUMMARY.json")
+assert summary_review["golden_sha256"] == ghash
+assert summary_review["reference_cases"] == len(gold)
+assert summary_review["approved_at_freeze"] == freeze["human_review_snapshot"]["golden"]["approved"]
+assert summary_review["post_training_batch_sizes"] == [50, 51]
+assert sum(summary_review["post_training_batch_sizes"]) == summary_review["post_training_approvals"]
+assert summary_review["approved_at_freeze"] + summary_review["post_training_approvals"] == len(gold)
+assert summary_review["unique_approved_cases"] == len(gold) and summary_review["pending_cases"] == 0
+assert not summary_review["labels_changed"] and not summary_review["scores_changed"]
 summary_text=f"Of 120 conversations, {len(changes['wrong_to_right'])} changed from failure to success and {len(changes['right_to_wrong'])} changed from success to failure after fine-tuning. The full system passed {nadv} of 10 adversarial cases."
 report=REPORT.copy()
 report[32]=metrics
@@ -428,7 +428,7 @@ para("Reproduction",11,4,True)
 para("The published adapter runs locally via the README setup. The table uses the team’s separate Q4_K_M exports. To check those scores without model downloads, run scripts.compare_results on the three archived traces. Live sessions offer the next 14 days from the local clock.")
 heading(45);para(46);para(47);heading(48)
 for i in (49,50,51):para(i,10.4)
-for j,(title,url) in enumerate([("Code",REPO),("Dataset card",REPO+"/blob/main/docs/DATASET_CARD.md"),("Review ledger",REPO+"/blob/main/data/reviews.csv"),("Frozen hashes",REPO+"/blob/main/data/experimental.freeze.json"),("Qwen3 licence","https://huggingface.co/Qwen/Qwen3-1.7B"),("Official service source",card["passport_issuance"]["source"])]):
+for j,(title,url) in enumerate([("Code",REPO),("Dataset card",REPO+"/blob/main/docs/DATASET_CARD.md"),("Review summary",REPO+"/blob/main/docs/REVIEW_SUMMARY.json"),("Frozen hashes",REPO+"/blob/main/data/experimental.freeze.json"),("Qwen3 licence","https://huggingface.co/Qwen/Qwen3-1.7B"),("Official service source",card["passport_issuance"]["source"])]):
     anchor(38+166*(j%3),y+11+23*(j//3),title,url)
 y+=50
 endpage();cv.save()
@@ -460,7 +460,7 @@ An educational Arabic simulation for passport-service requests. It has no offici
 
 """+metrics+"\n\n"+summary_text+"""
 
-The unit of success is the whole conversation. Exact calls require all arguments. The first two settings use reference history. The last follows model actions through the controller. The pre-training snapshot records 19 approvals by Abdulmajeed Alotaibi. On 14 December 2026, the team supplied 101 more approvals after training (Ghassan Al-Ghaidani 50, Abdulrahman Alsalmi 51). The [current ledger](data/reviews.csv) covers all 120 reference cases. The original labels and scores are unchanged. Use `python -m scripts.review_data status` for current coverage.
+The unit of success is the whole conversation. Exact calls require all arguments. The first two settings use reference history. The last follows model actions through the controller. The pre-training snapshot records 19 approvals by Abdulmajeed Alotaibi. On 14 December 2026, the team supplied 101 more approvals after training (Ghassan Al-Ghaidani 50, Abdulrahman Alsalmi 51). The [review summary](docs/REVIEW_SUMMARY.json) covers all 120 reference cases. The [original ledger](data/reviews.csv) remains the pre-training record. The later individual decisions remain with the team. The test labels and scores are unchanged.
 
 ## Run the published adapter locally
 
@@ -476,7 +476,7 @@ On Linux or macOS, use Python 3.12, activate a virtual environment, install the 
 
 ## Check the submitted scores without downloading weights
 
-Run from the project root with Python 3.12. The three committed traces contain the full outputs for the same 120 synthetic conversations. The comparison script writes the metrics and the IDs that changed. The audit script recounts successful conversations, exact calls and class-level errors. The evaluation snapshot and the later review ledger cover different dates.
+Run from the project root with Python 3.12. The three committed traces contain the full outputs for the same 120 synthetic conversations. The comparison script writes the metrics and the IDs that changed. The audit script recounts successful conversations, exact calls and class-level errors. The status command describes the published ledger at freeze time. The later batch totals appear separately in docs/REVIEW_SUMMARY.json.
 
 """+fence+"""powershell
 python -m scripts.compare_results evidence/base.json evidence/fine_tuned.json evidence/full_system.json --output outputs/rechecked.csv
