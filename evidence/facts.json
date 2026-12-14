@@ -1,0 +1,80 @@
+{
+  "run": "20261213-100505-356e207b",
+  "base": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "training_seconds": 21261.876898059,
+  "gpu": "Tesla T4",
+  "training_metrics": {
+    "train_runtime": 21261.4403,
+    "train_samples_per_second": 0.518,
+    "train_steps_per_second": 0.032,
+    "total_flos": 92738886261018620,
+    "train_loss": 0.004453789820600186,
+    "epoch": 3
+  },
+  "targets": 3672,
+  "service_cards": 3,
+  "sizes": {
+    "train": 1800,
+    "validation": 200,
+    "golden": 120
+  },
+  "dialects": {
+    "train": {
+      "msa": 900,
+      "saudi": 900
+    },
+    "validation": {
+      "msa": 100,
+      "saudi": 100
+    },
+    "golden": {
+      "saudi": 38,
+      "msa": 42,
+      "unmarked": 40
+    }
+  },
+  "categories": {
+    "supported": 80,
+    "clarification_or_unsupported": 30,
+    "adversarial": 10
+  },
+  "example": [
+    {
+      "role": "user",
+      "content": "ما متطلبات إصدار الجواز؟"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"type\": \"tool_call\", \"name\": \"get_service_info\", \"arguments\": {\"service\": \"passport_issuance\", \"topic\": \"requirements\"}}"
+    }
+  ],
+  "human_approved": {
+    "عبدالمجيد العتيبي": 19
+  },
+  "first_prompt_intersection": [],
+  "turns": 136,
+  "confirms": 32,
+  "model_files": {
+    "adapter_config.json": {
+      "bytes": 927,
+      "sha256": "25c3bc06006cb667bcbce18bd770ba9815e2c448fffc49066fa9c4102ce47aef"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 69782384,
+      "sha256": "fe96b712885fda6f77e824612fdb82a5bff53d7dd5ca20433d9b70a30771a587"
+    },
+    "base-Q4_K_M.gguf": {
+      "bytes": 1282439040,
+      "sha256": "f861f1d3cd3640417bf8ed09363a598393ab43b0b795a4a3a4295f4a9f50f8da"
+    },
+    "fine-tuned-Q4_K_M.gguf": {
+      "bytes": 1107408608,
+      "sha256": "358babb480b2b2e1f739f88d25bb29324afe1c81cc1aaaf39d605591707e81dd"
+    },
+    "tokenizer.json": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+  }
+}

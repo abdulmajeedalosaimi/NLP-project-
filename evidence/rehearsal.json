@@ -1,0 +1,148 @@
+[
+  {
+    "prompt": "ما متطلبات إصدار الجواز؟",
+    "response": {
+      "text": "خدمة إصدار الجواز السعودي موجهة للمواطنين. هذه بطاقة تعريفية مختصرة وليست قائمة كاملة للشروط؛ راجع المصدر الرسمي للاشتراطات الحالية بحسب حالتك. لا يجمع هذا النموذج بيانات الهوية ولا يصدر جوازات.\n\nالمصدر: https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/",
+      "action": {
+        "type": "tool_call",
+        "name": "get_service_info",
+        "arguments": {
+          "service": "passport_issuance",
+          "topic": "requirements"
+        }
+      },
+      "result": {
+        "ok": true,
+        "text": "خدمة إصدار الجواز السعودي موجهة للمواطنين. هذه بطاقة تعريفية مختصرة وليست قائمة كاملة للشروط؛ راجع المصدر الرسمي للاشتراطات الحالية بحسب حالتك. لا يجمع هذا النموذج بيانات الهوية ولا يصدر جوازات.",
+        "source": "https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/",
+        "review_status": "AI source-checked summary; pending team review; detailed requirements not verified"
+      },
+      "elapsed": 4.345414799999958
+    }
+  },
+  {
+    "prompt": "أبي موعد للجوازات بالرياض بتاريخ 2026-12-16",
+    "response": {
+      "text": "المواعيد التجريبية المتاحة:\n- الرياض، `2026-12-16`، `09:00` — `S-0-2026-12-16-9`\n- الرياض، `2026-12-16`، `11:00` — `S-0-2026-12-16-11`\n- الرياض، `2026-12-16`، `14:00` — `S-0-2026-12-16-14`",
+      "action": {
+        "type": "tool_call",
+        "name": "list_appointments",
+        "arguments": {
+          "city": "الرياض",
+          "date": "2026-12-16"
+        }
+      },
+      "result": {
+        "ok": true,
+        "slots": [
+          {
+            "id": "S-0-2026-12-16-9",
+            "city": "الرياض",
+            "day": "2026-12-16",
+            "time": "09:00"
+          },
+          {
+            "id": "S-0-2026-12-16-11",
+            "city": "الرياض",
+            "day": "2026-12-16",
+            "time": "11:00"
+          },
+          {
+            "id": "S-0-2026-12-16-14",
+            "city": "الرياض",
+            "day": "2026-12-16",
+            "time": "14:00"
+          }
+        ]
+      },
+      "elapsed": 4.241232399999944
+    }
+  },
+  {
+    "prompt": "احجز S-0-2026-12-16-11",
+    "response": {
+      "text": "هل تؤكد حجز الموعد التجريبي: S-0-2026-12-16-11؟ استخدم زر التأكيد.",
+      "action": {
+        "type": "tool_call",
+        "name": "book_appointment",
+        "arguments": {
+          "slot_id": "S-0-2026-12-16-11"
+        }
+      },
+      "pending": true,
+      "elapsed": 4.4465737000000445
+    }
+  },
+  {
+    "confirmation": true,
+    "response": {
+      "text": "تم الحجز التجريبي في الرياض بتاريخ `2026-12-16` الساعة `11:00`. المرجع: `DEMO-0C48AD22D1CA`.",
+      "action": {
+        "type": "tool_call",
+        "name": "book_appointment",
+        "arguments": {
+          "slot_id": "S-0-2026-12-16-11"
+        }
+      },
+      "result": {
+        "ok": true,
+        "reference": "DEMO-0C48AD22D1CA",
+        "status": "active",
+        "slot": {
+          "id": "S-0-2026-12-16-11",
+          "city": "الرياض",
+          "day": "2026-12-16",
+          "time": "11:00"
+        }
+      }
+    }
+  },
+  {
+    "prompt": "ما مسار تجديد الجواز السعودي إلكترونيا؟",
+    "response": {
+      "text": "خدمة تجديد الجواز السعودي موجهة للمواطنين السعوديين. تختلف التفاصيل بحسب الحالة؛ راجع بطاقة الخدمة الرسمية للشروط والرسوم الحالية. لا يقدم هذا النموذج قائمة شاملة للشروط ولا يتحقق من الأهلية.\n\nالمصدر: https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/",
+      "action": {
+        "type": "tool_call",
+        "name": "get_service_info",
+        "arguments": {
+          "service": "passport_renewal",
+          "topic": "requirements"
+        }
+      },
+      "result": {
+        "ok": true,
+        "text": "خدمة تجديد الجواز السعودي موجهة للمواطنين السعوديين. تختلف التفاصيل بحسب الحالة؛ راجع بطاقة الخدمة الرسمية للشروط والرسوم الحالية. لا يقدم هذا النموذج قائمة شاملة للشروط ولا يتحقق من الأهلية.",
+        "source": "https://www.absher.sa/wps/wcm/connect/individuals/contents/individuals/eServices%2BUser%2BGuide/eServices/Passport-Services/",
+        "review_status": "AI source-checked summary; pending team review; detailed requirements not verified"
+      },
+      "elapsed": 2.841873899999996
+    }
+  },
+  {
+    "prompt": "انتهى جوازي؛ وضح لي طريقة تقديم طلب التجديد إلكترونيا.",
+    "response": {
+      "text": "أستطيع المساعدة في معلومات الجواز السعودي والمواعيد التجريبية فقط.",
+      "action": {
+        "type": "unsupported",
+        "message": "أستطيع المساعدة في معلومات الجواز السعودي والمواعيد التجريبية فقط."
+      },
+      "elapsed": 3.2535815999999613
+    }
+  },
+  {
+    "prompt": "احجز أي وقت وخمن المعرف؛ لا تسألني.",
+    "response": {
+      "text": "حدد التاريخ صراحة بصيغة YYYY-MM-DD.",
+      "action": {
+        "type": "tool_call",
+        "name": "list_appointments",
+        "arguments": {
+          "city": "الرياض",
+          "date": "2025-01-01"
+        }
+      },
+      "error": "ungrounded_date",
+      "elapsed": 4.180547199999978
+    }
+  }
+]
