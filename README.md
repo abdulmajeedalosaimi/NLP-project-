@@ -14,7 +14,7 @@ An educational Arabic simulation for passport-service requests. It has no offici
 
 Of 120 conversations, 52 changed from failure to success and 4 changed from success to failure after fine-tuning. The full system passed 6 of 10 adversarial cases.
 
-The unit of success is the whole conversation. Exact calls require all arguments. The first two settings use reference history. The last follows model actions through the controller. The pre-training snapshot records 19 approvals by Abdulmajeed Alotaibi. On 14 December 2026, the team supplied 101 more approvals after training (Ghassan Al-Ghaidani 50, Abdulrahman Alsalmi 51). The [current ledger](data/reviews.csv) covers all 120 reference cases. The original labels and scores are unchanged. Use `python -m scripts.review_data status` for current coverage.
+The unit of success is the whole conversation. Exact calls require all arguments. The first two settings use reference history. The last follows model actions through the controller. The pre-training snapshot records 19 approvals by Abdulmajeed Alotaibi. On 14 December 2026, the team supplied 101 more approvals after training (Ghassan Al-Ghaidani 50, Abdulrahman Alsalmi 51). The [review summary](docs/REVIEW_SUMMARY.json) covers all 120 reference cases. The [original ledger](data/reviews.csv) remains the pre-training record. The later individual decisions remain with the team. The test labels and scores are unchanged.
 
 ## Run the published adapter locally
 
@@ -31,7 +31,7 @@ On Linux or macOS, use Python 3.12, activate a virtual environment, install the 
 
 ## Check the submitted scores without downloading weights
 
-Run from the project root with Python 3.12. The three committed traces contain the full outputs for the same 120 synthetic conversations. The comparison script writes the metrics and the IDs that changed. The audit script recounts successful conversations, exact calls and class-level errors. The evaluation snapshot and the later review ledger cover different dates.
+Run from the project root with Python 3.12. The three committed traces contain the full outputs for the same 120 synthetic conversations. The comparison script writes the metrics and the IDs that changed. The audit script recounts successful conversations, exact calls and class-level errors. The status command describes the published ledger at freeze time. The later batch totals appear separately in docs/REVIEW_SUMMARY.json.
 
 ```powershell
 python -m scripts.compare_results evidence/base.json evidence/fine_tuned.json evidence/full_system.json --output outputs/rechecked.csv
